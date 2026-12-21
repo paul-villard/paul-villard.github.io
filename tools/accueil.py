@@ -35,6 +35,10 @@ TEXTES = {
 }
 FLECHE = '<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg>'
 
+# image affichée quand on partage un lien (source : tools/accueil/partage.html) ; les pages projet gardent la leur
+ANCIENNES = r"https://paul-villard\.github\.io/_fc/(assets/NWQEDYajARuDvxBdZBTyFR8wc|images/rbJwcO9kYCeY83gkGPyGT1bxP8)\.jpg[^\"]*"
+def partage(t, lang): return re.sub(ANCIENNES, "https://paul-villard.github.io/_pv/accueil/partage-%s.jpg" % lang, t)
+
 for lang, T in TEXTES.items():
     cible = "index.html" if lang == "fr" else "en/index.html"
     tete = lire(cible).split("</head>")[0]
@@ -48,11 +52,12 @@ for lang, T in TEXTES.items():
                               % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], FLECHE) for i, p in enumerate(PROJETS)),
              onglets="".join('<button type="button" aria-pressed="%s" aria-label="%s">%s</button>' % ("false" if i else "true", p[n][0], p[n][0]) for i, p in enumerate(PROJETS)))
     sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
-    ecrire(cible, sortie); print("ok :", cible)
+    ecrire(cible, partage(sortie, lang)); print("ok :", cible)
 
 NAV = '<script id="pv-nav">%s</script>' % lire("tools/accueil/retour.js")
 for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True) + [os.path.join(ROOT, "404.html")]:
     rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
     if rel in ("index.html", "en/index.html") or rel.startswith("."): continue
     t = re.sub(r'<script id="pv-nav">.*?</script>', "", lire(rel), flags=re.S)
+    t = partage(t, "en" if rel.startswith("en/") else "fr")
     ecrire(rel, t.replace("</head>", NAV + "</head>", 1))
