@@ -4,7 +4,7 @@ Remplace les anciennes dates (février 2027) venues de Framer, dans Contact et l
 À relancer après chaque recopie depuis Framer, après seo.py :  py tools/stage.py
 Le CV en PDF n'est pas concerné.
 """
-import glob, os
+import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTES = [
@@ -18,6 +18,8 @@ fichiers += [os.path.join(ROOT, p, "index.html") for p in ("contact", os.path.jo
 for f in fichiers:
     with open(f, encoding="utf-8", newline="") as h: t = avant = h.read()
     for a, b in TEXTES: t = t.replace(a, b)
+    # Ligne « À la recherche d'un stage… » sous le bouton Envoyer de Contact : masquée à la demande de Paul (22/12/2026)
+    t = re.sub(r"(\.framer-1ym4338 ?\{[^{}]*?display: ?)flex", r"\1none", t)
     if t != avant:
         with open(f, "w", encoding="utf-8", newline="") as h: h.write(t)
         print("ok :", os.path.relpath(f, ROOT))
