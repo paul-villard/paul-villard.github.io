@@ -1,0 +1,55 @@
+# Portfolio de Paul Villard : notes pour Claude Code
+
+Paul est étudiant en design UX/UI à L'École de design Nantes Atlantique. Il parle français : réponds-lui en français.
+
+## Ce qu'est ce dépôt
+
+- Le portfolio est **conçu dans Framer** : https://paulvillard.framer.website/ (projet Framer toujours actif, référencé sur Google).
+- Ce dépôt en est une **copie statique autonome** publiée sur **GitHub Pages** : https://paulvillard77.github.io/Portfolio/
+  (Pages : branche `main`, dossier `/ (root)`).
+- Objectif de la migration (déc. 2026) : supprimer le badge « Made in Framer » sans payer d'abonnement Framer.
+- Paul continue d'**éditer dans Framer**. Après chaque modification, il faut relancer la copie (voir plus bas).
+
+## Contenu
+
+- 22 pages FR + EN (`/`, `/a-propos`, `/logiciels`, `/portfolio`, `/contact`, `/cv`, `/portfolio/{fishdex,appel-game,colorz,kori,refonte-de-couvertures}` et leurs équivalents `/en/...`), `404.html`, sitemaps, robots.txt.
+- `_fc/` : copie locale de toutes les ressources qui étaient sur `framerusercontent.com` (images, vidéos, polices, modules JS, CMS). Le site ne fait **aucune requête vers Framer**. Seules exceptions : Google Fonts (Manrope) dans un composant de code.
+- `tools/` : les scripts de copie.
+
+## Mettre à jour le site après une modification dans Framer
+
+Paul doit d'abord publier dans Framer. Ensuite, depuis la racine du dépôt :
+
+```bash
+python3 tools/fetch_raw.py      # télécharge le HTML de toutes les pages (sitemaps) dans .cache/raw
+python3 tools/crawl.py          # télécharge récursivement toutes les ressources framerusercontent dans .cache/assets
+python3 tools/build.py https://paulvillard77.github.io/Portfolio .   # génère le site dans le dépôt
+git add -A && git commit -m "Mise à jour depuis Framer" && git push
+```
+
+Le premier argument de `build.py` est l'URL publique finale, **sans slash final**. Si Paul prend un nom de domaine (ex. `https://paulvillard.fr`), il faut relancer `build.py` avec cette URL, ajouter un fichier `CNAME` et configurer le domaine dans Settings → Pages.
+
+## Correctifs appliqués par `build.py` (à conserver)
+
+1. **Badge Framer** masqué en CSS : `#__framer-badge-container{display:none!important}`.
+2. Le script d'analytics `events.framer.com` est retiré.
+3. Toutes les URL `https://framerusercontent.com/` sont réécrites en `<BASE>/_fc/`, et `https://paulvillard.framer.website` en `<BASE>`. Ça touche le HTML et les fichiers `.mjs/.js/.css/.json`.
+   - Remplacer `siteCanonicalURL` est **indispensable** : c'est ce qui permet au routeur Framer de fonctionner dans le sous-dossier `/Portfolio/`.
+4. **Les fichiers `.framercms` ne doivent PAS être modifiés.** Ils sont binaires et lus par plages d'octets, donc changer leur taille casse le CMS (liste des projets). À la place, `readString()` dans le module CMS est patché pour réécrire les URL à la lecture.
+5. Le CDN Framer sert des plages d'octets via `?range=a-b`, ce que GitHub Pages ignore. Le module CMS est donc patché : si le fichier complet est reçu, il découpe lui-même les plages.
+6. La barre d'édition Framer (`framer.com/edit/init.mjs`) est désactivée (`EditorBar:true?void 0:`).
+7. Les fichiers CMS sont téléchargés depuis `/cms/...` : le JS fait `.replace('/modules/','/cms/')`.
+
+## Formulaire de contact
+
+- Le composant formulaire de Framer poste vers `api.framer.com/forms/...`. `tools/formhook.js`, injecté dans chaque page, intercepte ce `fetch` et l'envoie à **Web3Forms** (`https://api.web3forms.com/submit`).
+- Clé d'accès Web3Forms (publique par conception) : `07cf7db7-803c-486d-b35b-9334dbd2d50b`. Les messages arrivent sur paul.villard77@gmail.com.
+- Le hook retire les champs anti-spam Framer (`__framer_*`). Si `__framer_2` (nombre de champs pièges remplis) est > 0, l'envoi est ignoré (spam). Les cases cochées sont regroupées dans « Vous me contactez pour », et l'e-mail est passé en champ `email` pour pouvoir répondre directement.
+- **FormSubmit a été abandonné** : le service ne répondait plus.
+- Web3Forms bloque les IP de serveurs/datacenters (challenge Cloudflare). Pour tester un vrai envoi, il faut passer par un vrai navigateur, pas un navigateur headless dans le cloud.
+
+## Points d'attention
+
+- Le projet Framer doit rester publié : c'est la source de la copie.
+- Référencement : la nouvelle adresse doit être ajoutée dans Google Search Console (sitemap : `/sitemap.xml`). Le site Framer et la copie se font concurrence tant que les deux sont en ligne.
+- Pistes possibles : nom de domaine perso (~10 €/an), mise à jour automatique via GitHub Actions.
