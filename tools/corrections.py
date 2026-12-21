@@ -4,6 +4,7 @@
 2. « Appel Game » → « AppelGame » (les .framercms ne changent pas : corrigé à la lecture)
 3. Petits textes gris plus foncés en mode clair (opacité 60 % au lieu de 50 %, contraste > 4,5)
 4. Descriptions des images, FR et EN (tools/alts.json)
+5. « Resume » → « CV » en anglais (menu, titres, bouton, nom du PDF)
 À lancer après etudes.py et stage.py :  py tools/corrections.py
 """
 import glob, html, json, os, re
@@ -12,6 +13,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALTS = json.load(open(os.path.join(ROOT, "tools", "alts.json"), encoding="utf-8"))
 GRIS = "--token-46fcdfa9-54c0-493b-b93f-fa8d2ec6c393:#000000"
 vus = set()
+
+CV = [("children:`Resume`", "children:`CV`"), ("h=`Contact me`,g=`Resume`", "h=`Contact me`,g=`CV`"), (">Resume</", ">CV</"),
+      ("Resume – Paul Villard", "CV – Paul Villard"), ("Resume of Paul", "CV of Paul"), ("Download resume", "Download CV"),
+      ("Loading resume", "Loading CV"), ("Resume-Paul-Villard.pdf", "CV-Paul-Villard-EN.pdf")]
+
+def cv(t):
+    for a, b in CV: t = t.replace(a, b)
+    return t
 
 def lire(f):
     with open(f, encoding="utf-8", newline="") as h: return h.read()
@@ -32,7 +41,7 @@ for f in glob.glob(os.path.join(ROOT, "_fc", "sites", "*", "*.mjs")):
     if lecture in t:
         t = t.replace(lecture, lecture.replace("}readJson", '.split("Appel Game").join("AppelGame")}readJson'))
     if '.join("AppelGame")}readJson' in t: vus.add("AppelGame")
-    ecrire(f, avant, t)
+    ecrire(f, avant, cv(t))
 
 for f in glob.glob(os.path.join(ROOT, "_fc", "sites", "*", "searchIndex*.json")):
     t = lire(f); ecrire(f, t, t.replace("Appel Game", "AppelGame"))
@@ -64,7 +73,7 @@ for f in pages:
     t = re.sub(r"<img\b[^>]*>", img, t)
     t = re.sub(r'<script id="pv-alts">.*?</script>', "", t, flags=re.S).replace("</head>", ALT_JS + "</head>", 1)
     t = re.sub(r'<style id="pv-gris">.*?</style>', "", t, flags=re.S).replace("</head>", GRIS_CSS + "</head>", 1)
-    ecrire(f, avant, t)
+    ecrire(f, avant, cv(t))
 
 manque = {"Précédent", "Suivant", "AppelGame", "gris"} - vus
 if manque: print("ATTENTION, introuvable (le code Framer a changé) :", ", ".join(sorted(manque)))
