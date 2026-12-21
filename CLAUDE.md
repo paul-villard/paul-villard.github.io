@@ -29,6 +29,7 @@ python3 tools/seo.py            # titres et descriptions Google par page (tools/
 python3 tools/etudes.py          # blocs ajoutés hors Framer (retour de l'enseignant sur Colorz)
 python3 tools/stage.py           # dates du stage recherché (6 mois, dès sept. ou oct. 2027)
 python3 tools/corrections.py     # corrections de l'audit (Précédent/Suivant, AppelGame, gris, descriptions d'images)
+python3 tools/accueil.py         # EN DERNIER : accueil fait main (/ et /en/), textes et couleurs dans ce fichier, page dans tools/accueil/
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
 ```
 

@@ -1,0 +1,58 @@
+"""Accueil fait main (hors Framer) : / et /en/.
+
+- tools/accueil/page.html, style.css, script.js : la page ; textes, projets et couleurs ci-dessous
+- _pv/accueil/ : les images
+Garde les balises Google (titre, description, hreflang…) de la page Framer qu'il remplace,
+et ajoute aux autres pages un petit script : le retour à l'accueil recharge la page,
+sinon le routeur Framer afficherait l'ancien accueil.
+À lancer en tout dernier, après corrections.py :  py tools/accueil.py   (relançable sans risque)
+"""
+import glob, html, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def lire(p):
+    with open(os.path.join(ROOT, p), encoding="utf-8", newline="") as f: return f.read()
+def ecrire(p, t):
+    with open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="") as f: f.write(t)
+
+# page FR, page EN, image, forme, fond, texte, (nom, genre) FR, (nom, genre) EN
+PROJETS = [
+    ("fishdex", "fishdex", "fishdex", "tel", "#1f0f9e", "#fff", ("FishDex", "Application mobile"), ("FishDex", "Mobile app")),
+    ("appel-game", "appel-game", "appelgame", "tel", "#f08a12", "#1a0d00", ("AppelGame", "Application mobile"), ("AppelGame", "Mobile app")),
+    ("colorz", "colorz", "colorz", "large", "#6d3df2", "#fff", ("Colorz", "Design UX/UI"), ("Colorz", "UX/UI Design")),
+    ("kori", "kori", "kori", "tel", "#bcd6fb", "#0c1a30", ("KORI", "Design sonore"), ("KORI", "Sound Design")),
+    ("refonte-de-couvertures", "cover-redesign", "couvertures", "livre", "#23394f", "#fff", ("Couvertures", "Graphisme"), ("Covers", "Graphic design")),
+]
+TEXTES = {
+    "fr": dict(base="/", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI",
+               theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", tous="Tous mes projets", ecrire="Écrivez-moi",
+               contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone",
+               pause="Mettre le défilement en pause", lecture="Relancer le défilement"),
+    "en": dict(base="/en/", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student",
+               theme="Switch between light and dark theme", apropos="About", projets="My projects", tous="All my projects", ecrire="Get in touch",
+               contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone",
+               pause="Pause the slideshow", lecture="Resume the slideshow"),
+}
+FLECHE = '<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg>'
+
+for lang, T in TEXTES.items():
+    cible = "index.html" if lang == "fr" else "en/index.html"
+    tete = lire(cible).split("</head>")[0]
+    metas = [m for m in re.findall(r"<title>.*?</title>|<meta[^>]*>|<link[^>]*>", tete, flags=re.S)
+             if not re.search(r'framer-search|framer-html|name="generator"|preload|rel="stylesheet"|preconnect', m)]
+    assert any("canonical" in m for m in metas) and any("google-site" in m for m in metas), "balises Google introuvables"
+    n, page = (6, 0) if lang == "fr" else (7, 1)
+    v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, css=lire("tools/accueil/style.css"),
+             js=lire("tools/accueil/script.js").replace("__COULEURS__", json.dumps([[p[4], p[5]] for p in PROJETS])),
+             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt="">%s</a>'
+                              % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], FLECHE) for i, p in enumerate(PROJETS)),
+             onglets="".join('<button type="button" aria-pressed="%s" aria-label="%s">%s</button>' % ("false" if i else "true", p[n][0], p[n][0]) for i, p in enumerate(PROJETS)))
+    sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
+    ecrire(cible, sortie); print("ok :", cible)
+
+NAV = '<script id="pv-nav">%s</script>' % lire("tools/accueil/retour.js")
+for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True) + [os.path.join(ROOT, "404.html")]:
+    rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+    if rel in ("index.html", "en/index.html") or rel.startswith("."): continue
+    t = re.sub(r'<script id="pv-nav">.*?</script>', "", lire(rel), flags=re.S)
+    ecrire(rel, t.replace("</head>", NAV + "</head>", 1))
