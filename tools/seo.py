@@ -14,6 +14,9 @@ def sub(t, pattern, value):
     v = html.escape(value, quote=True)
     return re.sub(pattern, lambda m: m.group(1) + v + m.group(2), t)
 
+# Validation Google Search Console (propriété https://paul-villard.github.io/)
+GSC = '<meta name="google-site-verification" content="kMXiFEaLZYNerGIcwHZC3B6uSl5N-KWZ3bbo74lgPMk">'
+
 # Le routeur Framer réécrit document.title après le chargement (et à chaque
 # navigation) : un petit script remet le titre de seo.json pour la page affichée.
 titles = {"/" + p: v[0] for p, v in data.items() if v[0]}
@@ -26,6 +29,8 @@ for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True) + [os
         continue
     t = open(f, encoding="utf-8").read()
     t = re.sub(r'<script id="pv-seo">.*?</script>', '', t, flags=re.S)
+    t = re.sub(r'<meta name="google-site-verification"[^>]*>', '', t)
+    t = t.replace("</head>", GSC + "</head>", 1)
     t = t.replace("</head>", GUARD + "</head>", 1)
     open(f, "w", encoding="utf-8", newline="").write(t)
 
