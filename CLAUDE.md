@@ -8,7 +8,7 @@ Paul est étudiant en design UX/UI à L'École de design Nantes Atlantique. Il p
 - Ce dépôt en est une **copie statique autonome** publiée sur **GitHub Pages** : https://paul-villard.github.io/
   (Pages : branche `main`, dossier `/ (root)`).
 - Objectif de la migration (déc. 2026) : supprimer le badge « Made in Framer » sans payer d'abonnement Framer.
-- **Depuis le 21/12/2026, les modifications demandées par Paul se font directement dans ce dépôt** et sont mises en ligne sur github.io (voir « Textes et études de cas »). Elles ne sont pas dans Framer.
+- Paul continue d'**éditer dans Framer**. Après chaque modification, il faut relancer la copie (voir plus bas).
 
 ## Contenu
 
@@ -26,7 +26,6 @@ python3 tools/crawl.py          # télécharge récursivement toutes les ressour
 python3 tools/build.py https://paul-villard.github.io .   # génère le site dans le dépôt
 python3 tools/fetch_missing.py   # rapatrie les images appelées seulement par nom dans les composants de code (prototypes)
 python3 tools/seo.py            # titres et descriptions Google par page (tools/seo.json)
-python3 tools/projets.py        # textes et études de cas ajoutés hors Framer (indispensable, sinon ils disparaissent)
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
 ```
 
@@ -44,13 +43,6 @@ Le premier argument de `build.py` est l'URL publique finale, **sans slash final*
 7. Les fichiers CMS sont téléchargés depuis `/cms/...` : le JS fait `.replace('/modules/','/cms/')`.
 
 8. Les composants de code (prototypes AppelGame, FishDex, Colorz…) construisent leurs URL d'images en deux morceaux (`base + "fichier.png"`) : `crawl.py` ne les voit pas. `tools/fetch_missing.py` repère ces noms de fichiers et les télécharge (corrigé le 21/12/2026 : 63 images manquaient).
-
-## Textes et études de cas (hors Framer)
-
-- `tools/projets.json` : textes du CMS remplacés, par projet et par langue. Le module CMS passe chaque texte par `pvTexte()` ; les `.framercms` restent intacts.
-- `tools/etudes/<projet>.<fr|en>.html` : sections ajoutées à la page du projet (`data-apres` = nom du bloc Framer qui précède). Style : `tools/etudes.css`. Mise en place : `tools/etudes.js`.
-- Images : `_pv/img/`. Le fichier `_pv/projets.js` est généré, ne pas le modifier.
-- Après un changement : `py tools/projets.py`, puis commit et push. Premier projet fait : Colorz.
 
 ## Formulaire de contact
 
