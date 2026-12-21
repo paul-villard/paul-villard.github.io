@@ -25,19 +25,20 @@ PROJETS = [
 ]
 TEXTES = {
     "fr": dict(base="/", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI",
-               theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", tous="Tous mes projets", ecrire="Écrivez-moi",
-               contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone",
-               pause="Mettre le défilement en pause", lecture="Relancer le défilement"),
+               theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", voir="Voir le projet", ecrire="Écrivez-moi",
+               contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone"),
     "en": dict(base="/en/", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student",
-               theme="Switch between light and dark theme", apropos="About", projets="My projects", tous="All my projects", ecrire="Get in touch",
-               contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone",
-               pause="Pause the slideshow", lecture="Resume the slideshow"),
+               theme="Switch between light and dark theme", apropos="About", projets="My projects", voir="View project", ecrire="Get in touch",
+               contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone"),
 }
 FLECHE = '<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg>'
 
 # image affichée quand on partage un lien (source : tools/accueil/partage.html) ; les pages projet gardent la leur
 ANCIENNES = r"https://paul-villard\.github\.io/_fc/(assets/NWQEDYajARuDvxBdZBTyFR8wc|images/rbJwcO9kYCeY83gkGPyGT1bxP8)\.jpg[^\"]*"
 def partage(t, lang): return re.sub(ANCIENNES, "https://paul-villard.github.io/_pv/accueil/partage-%s.jpg" % lang, t)
+
+# bande de logos : deux moitiés identiques pour que la boucle ne saute pas
+LOGOS = "".join('<i><img src="/_pv/accueil/%s" alt=""></i>' % n for n in ["figma.webp", "framer.webp", "ableton.svg", "claude.webp"] * 6)
 
 for lang, T in TEXTES.items():
     cible = "index.html" if lang == "fr" else "en/index.html"
@@ -46,10 +47,10 @@ for lang, T in TEXTES.items():
              if not re.search(r'framer-search|framer-html|name="generator"|preload|rel="stylesheet"|preconnect', m)]
     assert any("canonical" in m for m in metas) and any("google-site" in m for m in metas), "balises Google introuvables"
     n, page = (6, 0) if lang == "fr" else (7, 1)
-    v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, css=lire("tools/accueil/style.css"),
+    v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, logos=LOGOS, css=lire("tools/accueil/style.css"),
              js=lire("tools/accueil/script.js").replace("__COULEURS__", json.dumps([[p[4], p[5]] for p in PROJETS])),
-             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt="">%s</a>'
-                              % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], FLECHE) for i, p in enumerate(PROJETS)),
+             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt=""><span class="voir">%s%s</span></a>'
+                              % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], T["voir"], FLECHE) for i, p in enumerate(PROJETS)),
              onglets="".join('<button type="button" aria-pressed="%s" aria-label="%s">%s</button>' % ("false" if i else "true", p[n][0], p[n][0]) for i, p in enumerate(PROJETS)))
     sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
     ecrire(cible, partage(sortie, lang)); print("ok :", cible)

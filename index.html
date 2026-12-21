@@ -45,10 +45,9 @@ header>a{width:205px}header nav{margin-left:auto;display:flex;align-items:center
 [framestack-theme=dark] #theme:before{transform:translateX(14px)}
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
 .rang{display:flex;gap:12px;min-height:0;flex:1}.r1{flex:1.25}.rang>*{flex:1 1 0;min-width:0}.projets{flex-grow:3.08}.contact{flex-grow:2.04}
-.k{position:relative;overflow:hidden;border-radius:26px;background:var(--c);color:var(--t);display:block;min-height:0;transition:background .8s,color .4s}
+.k{position:relative;overflow:hidden;border-radius:26px;background:var(--c);color:var(--t);display:block;min-height:0;transition:background .8s,color .4s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .n{position:absolute;left:24px;bottom:18px;font-weight:600;font-size:17px;z-index:3}
 .f{position:absolute;right:22px;bottom:24px;width:14px;height:14px;z-index:3;transition:transform .25s}
-.k:hover .f{transform:translate(3px,-3px)}
 .d{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s}.d.on{visibility:visible;opacity:1;transition:opacity .4s}
 .d h2{position:absolute;left:24px;top:20px;font-size:clamp(34px,6.2vw,104px);line-height:.98;letter-spacing:-.05em;font-weight:600;z-index:2}
 .d p{position:absolute;left:28px;top:calc(28px + clamp(34px,6.2vw,104px));z-index:2;font-weight:600}
@@ -58,65 +57,70 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 1
 .large img,.livre img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.28))}
 .barre{position:absolute;left:26px;bottom:16px;z-index:4;display:flex;align-items:center;gap:18px;font-weight:600}
 .pts{display:flex;gap:18px}.pts button{padding:4px 0;border-bottom:2px solid transparent;opacity:.75}.pts button[aria-pressed=true]{border-color:currentColor;opacity:1}
-.barre .tous{position:absolute;left:0;bottom:44px;white-space:nowrap}.tous{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.tous:hover{text-decoration-thickness:2px}
-#pause{width:26px;height:26px;display:grid;place-items:center}#pause i{width:10px;height:12px;border:solid currentColor;border-width:0 3px}#pause[aria-pressed=true] i{width:0;height:0;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.voir{position:absolute;right:20px;bottom:18px;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--t);color:var(--c);font-weight:600;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.voir .f{position:static}
 .contact b{position:absolute;left:24px;top:18px;font-size:clamp(28px,4vw,64px);line-height:1.02;letter-spacing:-.045em;font-weight:600}
-.contact small{position:absolute;right:24px;top:24px;font-size:15px;font-variant-numeric:tabular-nums}
 .apropos{display:grid;place-items:center}.apropos img{position:absolute;top:11%;height:64%;max-width:84%;transition:rotate .3s}.apropos .w{opacity:0}.apropos:hover img{rotate:-5deg}.apropos:hover .w{opacity:1}.apropos:hover .o{opacity:0}
-.logiciels{display:flex;align-items:center;justify-content:center;gap:12px}.logiciels span{width:52px;height:52px;border-radius:13px;background:#fff;display:grid;place-items:center;transition:transform .25s}.logiciels span:hover{transform:translateY(-5px)}.logiciels img{width:32px;height:32px;object-fit:contain;border-radius:7px}
+.bande{position:absolute;inset:0 0 14px;display:flex;align-items:center;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.bande>span{display:flex;flex:none;animation:defile 36s linear infinite}@keyframes defile{from{transform:translateX(-50%)}}
+.logiciels i{flex:none;width:60px;height:60px;margin-right:14px;border-radius:15px;background:#fff;display:grid;place-items:center}.logiciels img{width:36px;height:36px;object-fit:contain;border-radius:7px}
 .cv img{position:absolute;width:58%;right:17%;top:15%;rotate:-5deg;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.cv:hover img{transform:translateY(-12%)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;margin:16px 24px 0;padding:28px 0 44px;border-top:1px solid color-mix(in srgb,var(--texte) 20%,transparent)}
+.liste:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.liste-mobile{display:none}
 footer span{display:block;font-size:14px;opacity:.65;margin-bottom:2px}footer a{font-size:20px;font-weight:600}footer a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-@media(max-width:1300px){.pts{gap:2px}.pts button{font-size:0;width:26px;height:26px;padding:0;border:0;opacity:1}.pts button:before{content:"";display:block;width:10px;height:10px;border-radius:50%;margin:auto;background:currentColor;opacity:.4}.pts button[aria-pressed=true]:before{opacity:1}.barre{gap:10px;left:16px}.barre .tous{left:9px;bottom:38px}}
-@media(max-width:1100px){.logiciels{gap:7px}.logiciels span{width:42px;height:42px;border-radius:11px}.logiciels img{width:26px;height:26px}}
+@media(max-width:1300px){.pts{gap:2px}.pts button{font-size:0;width:26px;height:26px;padding:0;border:0;opacity:1}.pts button:before{content:"";display:block;width:10px;height:10px;border-radius:50%;margin:auto;background:currentColor;opacity:.4}.pts button[aria-pressed=true]:before{opacity:1}.barre{gap:10px;left:16px}}
 @media(max-width:760px){.ecran{height:auto;min-height:0}header{padding:18px 16px}header>a{width:auto;margin-right:22px}header nav{gap:22px}
 main{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:176px;padding:0 12px 12px}.rang{display:contents}
 .projets{grid-column:span 2;height:440px;order:-1}main{grid-template-rows:440px 250px}.apropos,.contact{grid-column:span 2}
 .d h2{font-size:15vw}.d p{left:25px;top:calc(20px + 16vw)}.d img{top:31%;height:88%;right:-11%}.d.large img{height:54%;top:39%;right:-24%}.d.livre img{height:80%;right:4%}
-.logiciels{gap:6px;padding-bottom:22px}.logiciels span{width:34px;height:34px;border-radius:9px}.logiciels img{width:21px;height:21px}
+.logiciels i{width:46px;height:46px;margin-right:10px;border-radius:12px}.logiciels img{width:28px;height:28px}
+.liste{display:none}.liste-mobile{display:block!important}.voir{right:14px;bottom:14px}
 .cv .f{display:none}.cv img{right:8%;top:20%}.f{bottom:22px}.contact b{font-size:34px}
 .projets .f{display:none}
 footer{margin:12px 16px 0;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* survol : la carte et son contenu grossissent, le texte se décale */
+.n,.d h2,.d p,.contact b,.apropos img{transition:transform .35s cubic-bezier(.2,.8,.2,1),rotate .3s}.d h2,.contact b{transform-origin:0 50%}
+@media(hover:hover){.k:hover{transform:scale(1.02);z-index:2}.projets:hover{transform:scale(1.008)}.contact:hover{transform:scale(1.012)}.k:active{transform:scale(.99)}
+.k:hover .n{transform:translateX(6px)}.k:hover .f{transform:translate(4px,-4px)}
+.apropos:hover img{transform:scale(1.08)}.contact:hover b{transform:scale(1.06)}.logiciels:hover .bande{transform:scale(1.12)}
+.d:hover h2{transform:scale(1.05)}.d:hover p{transform:translateX(6px)}.d.on:hover img{transform:rotate(3deg) scale(1.06)}.d:hover .voir{transform:scale(1.08)}.k:hover .voir .f{transform:translate(2px,-2px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head><body>
 <h1 class="sr">Paul Villard, Étudiant UX/UI</h1>
 <div class="ecran">
-<header><a href="/" aria-current="page">Paul Villard</a><span>Étudiant UX/UI</span><nav><a class="langue" href="/en/" hreflang="en" lang="en" aria-label="View the site in English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>EN</a><button id="theme" type="button" aria-label="Changer le thème clair ou sombre"></button></nav></header>
+<header><a href="/" aria-current="page">Paul Villard</a><span>Étudiant UX/UI</span><nav><a class="liste" href="/portfolio">Mes projets</a><a class="langue" href="/en/" hreflang="en" lang="en" aria-label="View the site in English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>EN</a><button id="theme" type="button" aria-label="Changer le thème clair ou sombre"></button></nav></header>
 <main>
 <div class="rang r1">
 <a class="k apropos" href="/a-propos"><img class="o" src="/_pv/accueil/avatar.svg" alt="Avatar dessiné de Paul Villard"><img class="w" src="/_pv/accueil/avatar-clin.svg" alt=""><span class="n">À propos</span><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
 <section class="k projets" aria-label="Mes projets">
-<a class="d tel on" href="/portfolio/fishdex"><h2>FishDex</h2><p>Application mobile</p><img src="/_pv/accueil/fishdex.webp" alt=""><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<a class="d tel" href="/portfolio/appel-game"><h2>AppelGame</h2><p>Application mobile</p><img src="/_pv/accueil/appelgame.webp" alt=""><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<a class="d large" href="/portfolio/colorz"><h2>Colorz</h2><p>Design UX/UI</p><img src="/_pv/accueil/colorz.webp" alt=""><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<a class="d tel" href="/portfolio/kori"><h2>KORI</h2><p>Design sonore</p><img src="/_pv/accueil/kori.webp" alt=""><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<a class="d livre" href="/portfolio/refonte-de-couvertures"><h2>Couvertures</h2><p>Graphisme</p><img src="/_pv/accueil/couvertures.webp" alt=""><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<div class="barre"><div class="pts"><button type="button" aria-pressed="true" aria-label="FishDex">FishDex</button><button type="button" aria-pressed="false" aria-label="AppelGame">AppelGame</button><button type="button" aria-pressed="false" aria-label="Colorz">Colorz</button><button type="button" aria-pressed="false" aria-label="KORI">KORI</button><button type="button" aria-pressed="false" aria-label="Couvertures">Couvertures</button></div><button id="pause" type="button" aria-label="Mettre le défilement en pause" data-lecture="Relancer le défilement" data-pause="Mettre le défilement en pause"><i></i></button><a class="tous" href="/portfolio">Tous mes projets</a></div>
+<a class="d tel on" href="/portfolio/fishdex"><h2>FishDex</h2><p>Application mobile</p><img src="/_pv/accueil/fishdex.webp" alt=""><span class="voir">Voir le projet<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></span></a>
+<a class="d tel" href="/portfolio/appel-game"><h2>AppelGame</h2><p>Application mobile</p><img src="/_pv/accueil/appelgame.webp" alt=""><span class="voir">Voir le projet<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></span></a>
+<a class="d large" href="/portfolio/colorz"><h2>Colorz</h2><p>Design UX/UI</p><img src="/_pv/accueil/colorz.webp" alt=""><span class="voir">Voir le projet<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></span></a>
+<a class="d tel" href="/portfolio/kori"><h2>KORI</h2><p>Design sonore</p><img src="/_pv/accueil/kori.webp" alt=""><span class="voir">Voir le projet<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></span></a>
+<a class="d livre" href="/portfolio/refonte-de-couvertures"><h2>Couvertures</h2><p>Graphisme</p><img src="/_pv/accueil/couvertures.webp" alt=""><span class="voir">Voir le projet<svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></span></a>
+<div class="barre"><div class="pts"><button type="button" aria-pressed="true" aria-label="FishDex">FishDex</button><button type="button" aria-pressed="false" aria-label="AppelGame">AppelGame</button><button type="button" aria-pressed="false" aria-label="Colorz">Colorz</button><button type="button" aria-pressed="false" aria-label="KORI">KORI</button><button type="button" aria-pressed="false" aria-label="Couvertures">Couvertures</button></div></div>
 </section>
 </div>
 <div class="rang r2">
-<a class="k contact" href="/contact"><b>Écrivez-moi</b><small id="heure">Nantes</small><span class="n">Me contacter</span><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
-<a class="k logiciels" href="/logiciels"><span><img src="/_pv/accueil/figma.webp" alt=""></span><span><img src="/_pv/accueil/framer.webp" alt=""></span><span><img src="/_pv/accueil/ableton.svg" alt=""></span><span><img src="/_pv/accueil/claude.webp" alt=""></span><b class="n">Logiciels</b><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
+<a class="k contact" href="/contact"><b>Écrivez-moi</b><span class="n">Me contacter</span><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
+<a class="k logiciels" href="/logiciels"><span class="bande" aria-hidden="true"><span><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i><i><img src="/_pv/accueil/figma.webp" alt=""></i><i><img src="/_pv/accueil/framer.webp" alt=""></i><i><img src="/_pv/accueil/ableton.svg" alt=""></i><i><img src="/_pv/accueil/claude.webp" alt=""></i></span></span><b class="n">Logiciels</b><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
 <a class="k cv" href="/cv"><img src="/_pv/accueil/cv-fr.webp" alt=""><span class="n">CV</span><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
 </div>
 </main></div>
 <footer>
+<div class="liste-mobile"><span>Portfolio</span><a href="/portfolio">Mes projets</a></div>
 <div><span>E-mail</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=paul.villard77@gmail.com" target="_blank" rel="noopener">paul.villard77@gmail.com</a></div>
 <div><span>Téléphone</span><a href="tel:+33780477860">(+33) 7 80 47 78 60</a></div>
 <div><span>Instagram</span><a href="https://www.instagram.com/paul.v.design/?hl=fr" target="_blank" rel="noopener">@paul.v.design</a></div>
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/paul-villard-618584443" target="_blank" rel="noopener">@paul.villard</a></div>
 </footer>
-<script>(function(){var C=[["#1f0f9e", "#fff"], ["#f08a12", "#1a0d00"], ["#6d3df2", "#fff"], ["#bcd6fb", "#0c1a30"], ["#23394f", "#fff"]],H=document.documentElement,D=[].slice.call(document.querySelectorAll(".d")),B=[].slice.call(document.querySelectorAll(".pts button")),P=document.querySelector(".projets"),p=document.getElementById("pause"),i=0,survol=false,stop=matchMedia("(prefers-reduced-motion:reduce)").matches,fin;
+<script>(function(){var C=[["#1f0f9e", "#fff"], ["#f08a12", "#1a0d00"], ["#6d3df2", "#fff"], ["#bcd6fb", "#0c1a30"], ["#23394f", "#fff"]],H=document.documentElement,D=[].slice.call(document.querySelectorAll(".d")),B=[].slice.call(document.querySelectorAll(".pts button")),P=document.querySelector(".projets"),i=0,survol=false,stop=matchMedia("(prefers-reduced-motion:reduce)").matches,fin;
 function va(n){i=n;H.style.setProperty("--c",C[n][0]);H.style.setProperty("--t",C[n][1]);D.forEach(function(e,j){e.classList.toggle("on",j===n)});B.forEach(function(e,j){e.setAttribute("aria-pressed",j===n)})}
 function relance(){clearInterval(fin);fin=setInterval(function(){if(!stop&&!survol&&!document.hidden)va((i+1)%D.length)},5000)}
-function etat(){p.setAttribute("aria-pressed",stop);p.setAttribute("aria-label",stop?p.dataset.lecture:p.dataset.pause)}
-B.forEach(function(e,n){e.onclick=function(){va(n);relance()}});p.onclick=function(){stop=!stop;etat();relance()};
+B.forEach(function(e,n){e.onclick=function(){stop=true;va(n)}}); // choisir un projet arrête le défilement
 P.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")survol=true});P.addEventListener("pointerleave",function(){survol=false});
-var h=document.getElementById("heure");function heure(){h.textContent="Nantes, "+new Date().toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"})}heure();setInterval(heure,1e4);
 // même cookie que le bouton de thème des autres pages
 function theme(){var m=document.cookie.match(/(?:^|; )framestack-theme=(light|dark|deviceTheme)/),t=m?m[1]:"dark";if(t==="deviceTheme")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";H.setAttribute("framestack-theme",t)}
 document.getElementById("theme").onclick=function(){var t=H.getAttribute("framestack-theme")==="light"?"dark":"light";document.cookie="framestack-theme="+t+"; path=/; max-age=31536000";theme()};
-addEventListener("pageshow",theme);va(0);etat();relance()})();
+addEventListener("pageshow",theme);va(0);relance()})();
 </script>
 </body></html>
