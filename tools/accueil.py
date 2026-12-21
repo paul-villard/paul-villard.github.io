@@ -19,7 +19,7 @@ def ecrire(p, t):
 PROJETS = [
     ("fishdex", "fishdex", "fishdex", "tel", "#1f0f9e", "#fff", ("FishDex", "Application mobile"), ("FishDex", "Mobile app")),
     ("appel-game", "appel-game", "appelgame", "tel", "#f08a12", "#1a0d00", ("AppelGame", "Application mobile"), ("AppelGame", "Mobile app")),
-    ("colorz", "colorz", "colorz", "large", "#6d3df2", "#fff", ("Colorz", "Design UX/UI"), ("Colorz", "UX/UI Design")),
+    ("colorz", "colorz", "colorz", "mac", "#6d3df2", "#fff", ("Colorz", "Design UX/UI"), ("Colorz", "UX/UI Design")),
     ("kori", "kori", "kori", "tel", "#bcd6fb", "#0c1a30", ("KORI", "Design sonore"), ("KORI", "Sound Design")),
     ("refonte-de-couvertures", "cover-redesign", "couvertures", "livre", "#23394f", "#fff", ("Couvertures", "Graphisme"), ("Covers", "Graphic design")),
 ]
