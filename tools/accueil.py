@@ -24,10 +24,10 @@ PROJETS = [
     ("refonte-de-couvertures", "cover-redesign", "couvertures", "livre", "#23394f", "#fff", ("Couvertures", "Graphisme"), ("Covers", "Graphic design")),
 ]
 TEXTES = {
-    "fr": dict(base="/", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI",
+    "fr": dict(base="/", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI", ouvrir="Ouvrir le menu", fermer="Fermer le menu",
                theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", voir="Voir le projet", ecrire="Écrivez-moi",
                contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone"),
-    "en": dict(base="/en/", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student",
+    "en": dict(base="/en/", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student", ouvrir="Open menu", fermer="Close menu",
                theme="Switch between light and dark theme", apropos="About", projets="My projects", voir="View project", ecrire="Get in touch",
                contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone"),
 }
