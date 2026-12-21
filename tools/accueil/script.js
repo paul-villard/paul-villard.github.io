@@ -8,7 +8,7 @@ function theme(){var m=document.cookie.match(/(?:^|; )framestack-theme=(light|da
 document.getElementById("theme").onclick=function(){var t=H.getAttribute("framestack-theme")==="light"?"dark":"light";document.cookie="framestack-theme="+t+"; path=/; max-age=31536000";theme()};
 // menu : deux barres <-> croix
 var bu=document.getElementById("burger"),reste=[document.querySelector("main"),document.querySelector("footer")];
-function menu(o){ouvert=o;H.style.paddingRight=o?innerWidth-H.clientWidth+"px":"";H.classList.toggle("ouvert",o);bu.setAttribute("aria-expanded",o);bu.setAttribute("aria-label",o?bu.dataset.fermer:bu.dataset.ouvrir);reste.forEach(function(e){e.inert=o})}
+function menu(o){ouvert=o;if(o)H.style.setProperty("--barre",innerWidth-H.clientWidth+"px");H.style.paddingRight=o?innerWidth-H.clientWidth+"px":"";H.classList.toggle("ouvert",o);bu.setAttribute("aria-expanded",o);bu.setAttribute("aria-label",o?bu.dataset.fermer:bu.dataset.ouvrir);reste.forEach(function(e){e.inert=o})}
 bu.onclick=function(){menu(!ouvert)};
 document.getElementById("menu").onclick=function(e){if(e.target===this)menu(false)};
 addEventListener("keydown",function(e){if(e.key==="Escape"&&ouvert){menu(false);bu.focus()}});
