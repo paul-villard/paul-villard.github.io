@@ -55,10 +55,20 @@ for lang, T in TEXTES.items():
     sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
     ecrire(cible, partage(sortie, lang)); print("ok :", cible)
 
+# en-tête et menu des autres pages, posés hors de #main (la partie gérée par Framer)
+def entete(lang, p404):
+    T = TEXTES[lang]
+    v = dict(T, accueil="Accueil" if lang == "fr" else "Home", css=lire("tools/accueil/entete.css"),
+             js=lire("tools/accueil/entete.js").replace("__TEXTES__", '[["Accueil","Retour"],["Home","Back"]]').replace("__404__", "true" if p404 else "false"))
+    return "<!--pv-tete-->" + re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/entete.html")).strip() + "<!--/pv-tete-->"
+
 NAV = '<script id="pv-nav">%s</script>' % lire("tools/accueil/retour.js")
 for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True) + [os.path.join(ROOT, "404.html")]:
     rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
     if rel in ("index.html", "en/index.html") or rel.startswith("."): continue
     t = re.sub(r'<script id="pv-nav">.*?</script>', "", lire(rel), flags=re.S)
     t = partage(t, "en" if rel.startswith("en/") else "fr")
+    t = re.sub(r"<!--pv-tete-->.*?<!--/pv-tete-->", "", t, flags=re.S)
+    assert t.count("<body>") == 1 and "framer-e3v91k-container" in t, "structure Framer changée : " + rel
+    t = t.replace("<body>", "<body>" + entete("en" if rel.startswith("en/") else "fr", rel == "404.html"))
     ecrire(rel, t.replace("</head>", NAV + "</head>", 1))
