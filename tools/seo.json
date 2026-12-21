@@ -1,0 +1,20 @@
+{
+  "a-propos": ["À propos – Paul Villard", "À propos de Paul Villard, étudiant UX/UI à L’École de design Nantes Atlantique : son parcours et sa façon de travailler."],
+  "contact": ["Contact – Paul Villard", "Contacter Paul Villard, étudiant UX/UI à Nantes, par formulaire ou par e-mail."],
+  "portfolio": ["Mes projets – Paul Villard", "Les projets de Paul Villard, étudiant UX/UI : AppelGame, FishDex, Colorz, KORI et Refonte de couvertures."],
+  "portfolio/appel-game": ["AppelGame – Application mobile · Paul Villard", "AppelGame, une application mobile qui transforme l’appel en début de cours en un moment ludique et interactif. Projet UX/UI de Paul Villard."],
+  "portfolio/fishdex": ["FishDex – Application mobile · Paul Villard", "FishDex identifie un poisson à partir d’une photo et l’ajoute à une collection à compléter et à partager. Projet d’école en équipe de 3."],
+  "portfolio/colorz": ["Colorz – Design UX/UI · Paul Villard", "Colorz, une interface de simulation 3D pour imaginer motifs et décolorations capillaires, entre coiffeurs et clients. Projet UX/UI de Paul Villard."],
+  "portfolio/kori": ["KORI – Design sonore · Paul Villard", "KORI : le doublage sonore, réalisé seul sur Ableton Live, de huit vidéos muettes d’un robot ménager. Projet d’école de Paul Villard."],
+  "portfolio/refonte-de-couvertures": ["Refonte de couvertures – Graphisme · Paul Villard", "Couvertures de La Métamorphose de Kafka repensées à la main, en collage et calligraphie, puis vectorisées dans Figma. Workshop de graphisme."],
+
+  "en/a-propos": ["About – Paul Villard", "About Paul Villard, UX/UI design student at L’École de design Nantes Atlantique: his background and how he works."],
+  "en/contact": ["Contact – Paul Villard", "Get in touch with Paul Villard, UX/UI design student in Nantes, by form or by e-mail."],
+  "en/logiciels": ["Software – Paul Villard", null],
+  "en/portfolio": ["My projects – Paul Villard", "Projects by Paul Villard, UX/UI design student: AppelGame, FishDex, Colorz, KORI and Cover Redesign."],
+  "en/portfolio/appel-game": ["AppelGame – Mobile app · Paul Villard", "AppelGame, a mobile app that turns the start-of-class roll call into a fun, interactive moment. A UX/UI project by Paul Villard."],
+  "en/portfolio/fishdex": ["FishDex – Mobile app · Paul Villard", "FishDex identifies a fish from a photo and adds it to a collection you complete and share. A school project by a team of 3."],
+  "en/portfolio/colorz": ["Colorz – UX/UI design · Paul Villard", "Colorz, a 3D simulation interface to design hair patterns and bleaching, for hairdressers and their clients. A UX/UI project by Paul Villard."],
+  "en/portfolio/kori": ["KORI – Sound design · Paul Villard", "KORI: the full sound design, made solo in Ableton Live, for eight silent videos of a household robot. A school project by Paul Villard."],
+  "en/portfolio/cover-redesign": ["Cover Redesign – Graphic design · Paul Villard", "Covers for Kafka’s The Metamorphosis, redesigned by hand with collage and calligraphy, then vectorised in Figma. A graphic design workshop."]
+}

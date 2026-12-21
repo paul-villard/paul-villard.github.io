@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paulvillard77.github.io/Portfolio/sitemap.xml
+Sitemap: https://paul-villard.github.io/sitemap.xml

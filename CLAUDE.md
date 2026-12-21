@@ -5,7 +5,7 @@ Paul est étudiant en design UX/UI à L'École de design Nantes Atlantique. Il p
 ## Ce qu'est ce dépôt
 
 - Le portfolio est **conçu dans Framer** : https://paulvillard.framer.website/ (projet Framer toujours actif, référencé sur Google).
-- Ce dépôt en est une **copie statique autonome** publiée sur **GitHub Pages** : https://paulvillard77.github.io/Portfolio/
+- Ce dépôt en est une **copie statique autonome** publiée sur **GitHub Pages** : https://paul-villard.github.io/
   (Pages : branche `main`, dossier `/ (root)`).
 - Objectif de la migration (déc. 2026) : supprimer le badge « Made in Framer » sans payer d'abonnement Framer.
 - Paul continue d'**éditer dans Framer**. Après chaque modification, il faut relancer la copie (voir plus bas).
@@ -23,8 +23,9 @@ Paul doit d'abord publier dans Framer. Ensuite, depuis la racine du dépôt :
 ```bash
 python3 tools/fetch_raw.py      # télécharge le HTML de toutes les pages (sitemaps) dans .cache/raw
 python3 tools/crawl.py          # télécharge récursivement toutes les ressources framerusercontent dans .cache/assets
-python3 tools/build.py https://paulvillard77.github.io/Portfolio .   # génère le site dans le dépôt
+python3 tools/build.py https://paul-villard.github.io .   # génère le site dans le dépôt
 python3 tools/fetch_missing.py   # rapatrie les images appelées seulement par nom dans les composants de code (prototypes)
+python3 tools/seo.py            # titres et descriptions Google par page (tools/seo.json)
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
 ```
 

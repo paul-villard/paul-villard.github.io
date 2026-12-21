@@ -4,7 +4,7 @@
 
 Bienvenue sur le dépôt de mon portfolio. Vous y trouverez une présentation de mes travaux, mes études de cas ainsi que les outils que j'utilise au quotidien.
 
-🔗 **[Accéder au portfolio en ligne](https://paulvillard77.github.io/Portfolio/)**
+🔗 **[Accéder au portfolio en ligne](https://paul-villard.github.io/)**
 
 ---
 
