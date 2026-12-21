@@ -24,6 +24,7 @@ Paul doit d'abord publier dans Framer. Ensuite, depuis la racine du dépôt :
 python3 tools/fetch_raw.py      # télécharge le HTML de toutes les pages (sitemaps) dans .cache/raw
 python3 tools/crawl.py          # télécharge récursivement toutes les ressources framerusercontent dans .cache/assets
 python3 tools/build.py https://paulvillard77.github.io/Portfolio .   # génère le site dans le dépôt
+python3 tools/fetch_missing.py   # rapatrie les images appelées seulement par nom dans les composants de code (prototypes)
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
 ```
 
@@ -39,6 +40,8 @@ Le premier argument de `build.py` est l'URL publique finale, **sans slash final*
 5. Le CDN Framer sert des plages d'octets via `?range=a-b`, ce que GitHub Pages ignore. Le module CMS est donc patché : si le fichier complet est reçu, il découpe lui-même les plages.
 6. La barre d'édition Framer (`framer.com/edit/init.mjs`) est désactivée (`EditorBar:true?void 0:`).
 7. Les fichiers CMS sont téléchargés depuis `/cms/...` : le JS fait `.replace('/modules/','/cms/')`.
+
+8. Les composants de code (prototypes AppelGame, FishDex, Colorz…) construisent leurs URL d'images en deux morceaux (`base + "fichier.png"`) : `crawl.py` ne les voit pas. `tools/fetch_missing.py` repère ces noms de fichiers et les télécharge (corrigé le 21/12/2026 : 63 images manquaient).
 
 ## Formulaire de contact
 
