@@ -5,7 +5,7 @@
 3. Petits textes gris plus foncés en mode clair (opacité 60 % au lieu de 50 %, contraste > 4,5)
 4. Descriptions des images, FR et EN (tools/alts.json)
 5. « Resume » → « CV » en anglais (menu, titres, bouton, nom du PDF)
-6. Accueil : flou des cartes limité à la zone du nom (sur toute la carte, Chrome laissait des traits au passage de la souris)
+6. Accueil : sans le grand nom animé ni le flou, toutes les cartes visibles à l'écran, footer du site en bas
 À lancer après etudes.py et stage.py :  py tools/corrections.py
 """
 import glob, html, json, os, re
@@ -31,19 +31,6 @@ def ecrire(f, avant, t):
         with open(f, "w", encoding="utf-8", newline="") as h: h.write(t)
         print("ok :", os.path.relpath(f, ROOT))
 
-for f in glob.glob(os.path.join(ROOT, "_fc", "sites", "*", "*.mjs")):
-    t = avant = lire(f)
-    for cle, a, b in (("v15", "Prev", "Précédent"), ("v16", "Next", "Suivant")):
-        t = t.replace("ScpacHm8i:Z(`%s`,u)??`%s`" % (cle, a), "ScpacHm8i:Z(`%s`,u)??`%s`" % (cle, b))
-        # la flèche ne s'affiche que si le libellé vaut « prev » ou « next » : on accepte aussi le français
-        t = t.replace("case`%s`:return!0;default:return!1" % a.lower(), "case`%s`:case`%s`:return!0;default:return!1" % (a.lower(), b.lower()))
-        if "??`%s`" % b in t and "case`%s`:return!0" % b.lower() in t: vus.add(b)
-    lecture = '.join("https://paul-villard.github.io/_fc/")}readJson'
-    if lecture in t:
-        t = t.replace(lecture, lecture.replace("}readJson", '.split("Appel Game").join("AppelGame")}readJson'))
-    if '.join("AppelGame")}readJson' in t: vus.add("AppelGame")
-    ecrire(f, avant, cv(t))
-
 for f in glob.glob(os.path.join(ROOT, "_fc", "sites", "*", "searchIndex*.json")):
     t = lire(f); ecrire(f, t, t.replace("Appel Game", "AppelGame"))
 
@@ -56,12 +43,47 @@ ALT_JS = ('<script id="pv-alts">(function(){var A=%s;function f(){var l=/^\\/en(
 LIBELLES = "1ifuqz2 vd7zt9 2c55ot 12el1yk 66v3os clst47 102nl4v 128jbnb hcdcux 53qz6x 1yep1ik 9k8039 1wufqdg".split()
 GRIS_CSS = '<style id="pv-gris">body[framestack-theme="light"] :is(%s,main span[style*="opacity:0.5"],main span[style*="opacity: 0.5"]){opacity:.6!important}</style>' % ",".join(".framer-" + c for c in LIBELLES)
 
-# Cartes de l'accueil : le nom dépasse de 80 px au plus derrière « À propos » et « Mes projets »
+# Accueil : le <h1> reste lisible par Google et les lecteurs d'écran, mais n'est plus affiché
 CARTES_CSS = ('<style id="pv-cartes">.framer-CO15j.framer-b3980a,.framer-0nY17.framer-1f6n96l{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'
-              '.framer-CO15j.framer-b3980a:is([href$="/a-propos"],[href$="/portfolio"])::before{content:"";position:absolute;top:0;left:0;right:0;height:112px;border-radius:inherit;pointer-events:none;'
-              '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 88px,transparent);mask-image:linear-gradient(#000 88px,transparent)}'
-              '@media(min-width:1200px){.framer-CO15j.framer-b3980a[href$="/a-propos"]::before{left:50%}}'
-              '@media(max-width:809px){.framer-CO15j.framer-b3980a[href$="/portfolio"]::before{content:none}}</style>')
+              '.framer-GHobm .framer-1f9w7vf,.framer-jUecO .framer-x3nxqr{position:absolute!important;inset:0 auto auto 0!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%)}'
+              '.framer-GHobm .framer-1f9w7vf>:not(.framer-1z0v65l){display:none!important}'
+              '.framer-GHobm .framer-1nw48ne{padding:0!important}'
+              '.framer-jUecO .framer-k6grlf{height:100vh;height:100svh;min-height:560px}'
+              '.pv-footer{position:relative;z-index:1;box-sizing:border-box;flex:none;width:100%;max-width:1920px;padding:0 16px 32px}.pv-footer>*{width:100%}'
+              '@media(max-width:699.98px){.framer-jUecO .framer-k6grlf{min-height:600px}'
+              '.framer-GHobm.framer-v-1iu01wn.framer-1wwcqpk{height:100vh!important;height:100svh!important;min-height:600px!important}.framer-GHobm .framer-1nw48ne{padding:64px 0 16px!important}}</style>')
+
+# Footer des autres pages, ajouté à l'accueil après le chargement (rien à changer dans le HTML pré-rendu).
+# « import * » : si le navigateur garde l'ancien toplevel-deps en cache, l'accueil marche quand même, sans footer.
+FOOTER_JS = ('import*as PvT from"./toplevel-deps.Dwi_qHdb.mjs";function PvFooter({b:e}){let[t,n]=y(!1);return v(()=>{n(!0)},[]),'
+             't&&PvT.pvFooter?g(`div`,{className:`pv-footer`,children:g(I,{nodeId:`pvFooter`,scopeId:`augiA20Il`,children:g(PvT.pvFooter,{id:`pvFooter`,layoutId:`pvFooter`,'
+             'height:`100%`,width:`100%`,style:{width:`100%`},variant:e===`cfM_Rn_la`?`ACAaVL2nb`:e===`VfeplGuEh`?`svLnPo3hw`:`nRHU81AjM`})})}):null}')
+FIN_MAIN = "zS6lIL7vu:`https://canva.link/j1q0w8wemmijzmt`})})})})})]}),"
+
+def accueil(t):
+    if "Ee as _," in t and "`framer-XA6g9`" in t:
+        if "ut as pvFooterInit" not in t: t = t.replace("export{Ee as _", "export{q as pvFooter,ut as pvFooterInit,Ee as _", 1)
+        vus.add("footer")
+    if FIN_MAIN in t and "framer-k6grlf`" in t:
+        if "PvFooter" not in t:
+            t = t.replace(FIN_MAIN, FIN_MAIN + "g(PvFooter,{b:x}),", 1)
+            t = t.replace("jr(),ve(),Se(),Ir(),Ae(),Lr=N(ye)", "jr(),ve(),PvT.pvFooterInit?.(),Se(),Ir(),Ae(),Lr=N(ye)", 1)
+            t = FOOTER_JS + t
+        if "pvFooterInit?.()" in t: vus.add("accueil")
+    return t
+
+for f in glob.glob(os.path.join(ROOT, "_fc", "sites", "*", "*.mjs")):
+    t = avant = lire(f)
+    for cle, a, b in (("v15", "Prev", "Précédent"), ("v16", "Next", "Suivant")):
+        t = t.replace("ScpacHm8i:Z(`%s`,u)??`%s`" % (cle, a), "ScpacHm8i:Z(`%s`,u)??`%s`" % (cle, b))
+        # la flèche ne s'affiche que si le libellé vaut « prev » ou « next » : on accepte aussi le français
+        t = t.replace("case`%s`:return!0;default:return!1" % a.lower(), "case`%s`:case`%s`:return!0;default:return!1" % (a.lower(), b.lower()))
+        if "??`%s`" % b in t and "case`%s`:return!0" % b.lower() in t: vus.add(b)
+    lecture = '.join("https://paul-villard.github.io/_fc/")}readJson'
+    if lecture in t:
+        t = t.replace(lecture, lecture.replace("}readJson", '.split("Appel Game").join("AppelGame")}readJson'))
+    if '.join("AppelGame")}readJson' in t: vus.add("AppelGame")
+    ecrire(f, avant, cv(accueil(t)))
 
 pages = [f for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True)] + [os.path.join(ROOT, "404.html")]
 for f in pages:
@@ -85,5 +107,5 @@ for f in pages:
     if "framer-b3980a" in t: t = t.replace("</head>", CARTES_CSS + "</head>", 1); vus.add("cartes")
     ecrire(f, avant, cv(t))
 
-manque = {"Précédent", "Suivant", "AppelGame", "gris", "cartes"} - vus
+manque = {"Précédent", "Suivant", "AppelGame", "gris", "cartes", "footer", "accueil"} - vus
 if manque: print("ATTENTION, introuvable (le code Framer a changé) :", ", ".join(sorted(manque)))
