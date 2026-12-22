@@ -33,8 +33,9 @@
 .cz .cz-fiche{padding:clamp(16px,3.2vw,48px);display:flex;flex-direction:column;height:100%;font-size:clamp(11px,1.25vw,18px);line-height:1.3}
 .cz-pb{background:var(--v);color:#fff}.cz-pb ul{margin:auto 0;list-style:none}.cz .cz-pb li{font-weight:600;font-size:clamp(17px,2.75vw,42px);letter-spacing:-.045em;line-height:1.1;padding:.42em 0;border-top:1px solid rgba(255,255,255,.35)}
 .cz .cz-fiche:has(.cz-per){padding:clamp(10px,1.2vw,20px)}.cz-per{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,18px);height:100%}.cz .cz-per div{position:relative;overflow:hidden;background:#d9cdfd;border-radius:12px;padding:clamp(9px,1.6vw,24px)}.cz .cz-per div:nth-child(2){background:#a98bff}.cz .cz-per div:last-child{background:#0a0a0a;color:#fff}.cz-per{font-size:clamp(10px,1.75cqw,18px)}.cz-per b{display:block;font-size:clamp(13px,2.9cqw,32px);letter-spacing:-.045em;line-height:1.05;font-weight:600}.cz-per span{opacity:.75}.cz .cz-per p{margin-top:.6em;font-weight:600}
-/* mêmes cadre, place et traitement pour les trois portraits */
-.cz .cz-per img{position:absolute;left:0;bottom:0;height:auto;aspect-ratio:4/5;filter:grayscale(1)}
+/* le texte garde toujours sa place ; la photo prend le reste, visage en haut, jamais par-dessus le texte */
+.cz .cz-per{--q:clamp(9px,1.6vw,24px)}.cz .cz-per div{display:flex;flex-direction:column;padding:var(--q) 0 0;min-height:0}.cz .cz-per div>:not(img){flex:none;padding:0 var(--q)}.cz .cz-per p{margin-bottom:12px}
+.cz .cz-per img{flex:0 1 auto;min-height:0;margin-top:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 4%;filter:grayscale(1)}
 .cz-duo{display:grid;grid-template-columns:1fr 1fr;height:100%;background:#ece6fe}.cz .cz-duo figure{padding:clamp(10px,1.8vw,28px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.2vw,18px)}.cz-duo figure:first-child{background:#0a0a0a;color:#fff}.cz-duo figcaption{font-weight:600;font-size:clamp(13px,1.9vw,28px);letter-spacing:-.04em;line-height:1.1}.cz-duo img{border-radius:8px}
 .cz-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:100%;background:#05070c;align-items:center}
 /* Résultat : grands écrans reliés, client puis coiffeur, qui avancent avec le défilement */
@@ -50,7 +51,8 @@
 .cz-scene{gap:18px}.cz-scene>*{width:100%}.cz-pas{gap:6px}.cz .cz-pas button{font-size:0;padding:12px 0}.cz-pas button:before{margin:0}
 .cz-textes{min-height:150px}.cz-rt{flex-direction:column;gap:6px}.cz-rs{gap:22px}.cz-piste figcaption{font-size:15px;margin-bottom:8px}.cz-mac{border-radius:11px}.cz .cz-mac img{border-radius:6px}
 .cz .cz-et{font-size:12px;bottom:8px;padding:4px 10px}.cz-g1{left:8px}.cz-g2{right:8px}
-.cz .cz-fiche{padding:10px;font-size:10.5px;line-height:1.2}.cz-per{gap:6px}.cz .cz-per div{padding:8px 7px}/* les portraits ont besoin de hauteur : l'écran s'allonge pour eux, la progression ne bouge pas */
+.cz .cz-fiche{padding:10px;font-size:10.5px;line-height:1.2}.cz-per{gap:6px}.cz .cz-per{--q:8px}/* les portraits ont besoin de hauteur : l'écran s'allonge pour eux, la progression ne bouge pas */
 .cz-scene{justify-content:flex-start;padding-top:clamp(72px,14svh,130px)}.cz-ecran:has(.on .cz-per){aspect-ratio:1/1.04}}
+@media(min-width:560px) and (max-width:809px){.cz-textes{min-height:92px}.cz .cz-per{--q:12px;font-size:13px}}
 @media(min-width:810px) and (max-height:760px){.cz-scene{padding-bottom:18px;gap:14px}.cz-scene>*{width:min(100%,(100svh - 236px)*1.547)}.cz-textes{min-height:76px;font-size:15px;line-height:1.35}.cz-tx{grid-template-columns:4fr 8fr;gap:20px}.cz-tx h2{font-size:26px}.cz .cz-pas button{font-size:12px;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){.cz-rs{overflow-x:auto}.cz-tx,.cz-c,.cz-pas button:before,.cz-b svg{transition:none!important}}
