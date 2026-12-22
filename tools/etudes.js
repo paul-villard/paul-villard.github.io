@@ -17,7 +17,11 @@ function film(R){
   function suivre(){if(!R.isConnected){removeEventListener('scroll',suivre);removeEventListener('resize',suivre);return}if(!n0)n0=requestAnimationFrame(maj)}
   addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivre);maj();
   pa.forEach(function(b,i){b.onclick=function(){scrollTo({top:F.getBoundingClientRect().top+scrollY+(deb[i]+.08)/tot*(F.offsetHeight-innerHeight),behavior:'instant'})}});
-  q('.cz-b')[0].onclick=function(){var p=document.querySelector('main [data-framer-name="Prototype"]');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-64,behavior:'instant'})};
+  // Le lien mène au prototype déjà ouvert : on clique à la place du visiteur sur son bouton « Tester » (tools/accueil/essai.js)
+  q('.cz-b')[0].onclick=function(){var n=0;(function va(){
+    var b=[].filter.call(document.querySelectorAll('main .pvt-b'),function(e){return e.offsetParent})[0],p=b?b.parentElement:document.querySelector('main [data-framer-name="Prototype"]');if(!p)return;
+    var r=p.getBoundingClientRect();scrollTo({top:r.top+scrollY-Math.max(72,(innerHeight-r.height)/2),behavior:'instant'});
+    if(b)setTimeout(function(){b.click()},150);else if(++n<25)setTimeout(va,200)})()};
 }
 function pret(el){return Object.keys(el).some(function(k){return k.indexOf('__react')===0})}
 function poser(){
