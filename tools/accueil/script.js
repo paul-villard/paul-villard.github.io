@@ -10,7 +10,7 @@ document.getElementById("theme").onclick=function(){var t=H.getAttribute("frames
 var bu=document.getElementById("burger"),reste=[document.querySelector("main"),document.querySelector("footer")];
 function menu(o){ouvert=o;if(!o)relance();H.classList.toggle("ouvert",o);bu.setAttribute("aria-expanded",o);bu.setAttribute("aria-label",o?bu.dataset.fermer:bu.dataset.ouvrir);reste.forEach(function(e){e.inert=o})}
 bu.onclick=function(){menu(!ouvert)};
-document.getElementById("menu").onclick=function(e){if(!e.target.closest("a"))menu(false)};
+document.getElementById("menu").onclick=function(e){var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();a=null;scrollTo(0,0)}if(!a)menu(false)};
 // menu ouvert : la page ne défile pas, mais sa barre de défilement reste en place (la cacher décalait les cartes)
 ["wheel","touchmove"].forEach(function(n){addEventListener(n,function(e){if(ouvert&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation()}},{passive:false,capture:true})});
 addEventListener("keydown",function(e){if(!ouvert)return;if(e.key==="Escape"){menu(false);bu.focus()}else if(/^(Page|Arrow|Home$|End$)/.test(e.key)||e.key===" "&&!e.target.closest("a,button"))e.preventDefault()});

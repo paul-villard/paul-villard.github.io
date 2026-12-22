@@ -52,7 +52,7 @@ header{position:relative;z-index:20}
 .menu:before,.menu div{position:absolute;inset:0;clip-path:inset(0 0 100% 0 round 0 0 26px 26px);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
 .menu:before{content:"";background:color-mix(in srgb,var(--fond) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3)}
 .menu div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px}
-.menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1)}
+.menu a{font-size:min(12vw,10svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1)}
 .ouvert .menu{visibility:visible;transition:none}.ouvert .menu:before,.ouvert .menu div{clip-path:inset(0 0 0 0 round 0)}.ouvert .menu a{transform:none}
 @media(hover:hover){.ouvert .menu:has(a:hover) a:not(:hover){opacity:.35}}
 @media(min-width:561px){#burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.menu div{align-items:center;text-align:center;padding:72px 24px}}
@@ -103,13 +103,13 @@ footer{margin:12px 16px 0;flex-direction:column}}
 .d.on:hover img,.cv:hover img{transform:translateY(-16cqh)}.d.mac.on:hover img{transform:translateY(-9cqh)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:400px){header,header a,header span{font-size:13px}header nav{gap:10px}}
-@media(max-width:359px){header>span{display:none}}
+
 </style>
 </head><body>
 <h1 class="sr">Paul Villard, Étudiant UX/UI</h1>
 <div class="ecran">
-<header><a class="maison" href="/" aria-current="page" aria-label="Accueil"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 7.6 8 2.2l6.5 5.4M3.5 6v7.5h9V6"/></svg></a><b>Paul Villard</b><span>Étudiant UX/UI</span><nav><a class="langue" href="/en/" hreflang="en" lang="en" aria-label="View the site in English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>EN</a><button id="theme" type="button" aria-label="Changer le thème clair ou sombre"></button><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-ouvrir="Ouvrir le menu" data-fermer="Fermer le menu"><i></i><i></i></button></nav></header>
-<nav class="menu" id="menu" aria-label="Menu"><div><a href="/portfolio/">Mes projets</a><a href="/a-propos/">À propos</a><a href="/logiciels/">Logiciels</a><a href="/cv/">CV</a><a href="/contact/">Me contacter</a></div></nav>
+<header><a class="maison" href="/" aria-current="page" aria-label="Accueil"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 7.6 8 2.2l6.5 5.4M3.5 6v7.5h9V6"/></svg></a><b>Paul Villard</b><nav><a class="langue" href="/en/" hreflang="en" lang="en" aria-label="View the site in English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>EN</a><button id="theme" type="button" aria-label="Changer le thème clair ou sombre"></button><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-ouvrir="Ouvrir le menu" data-fermer="Fermer le menu"><i></i><i></i></button></nav></header>
+<nav class="menu" id="menu" aria-label="Menu"><div><a href="/" aria-current="page">Accueil</a><a href="/portfolio/">Mes projets</a><a href="/a-propos/">À propos</a><a href="/logiciels/">Logiciels</a><a href="/cv/">CV</a><a href="/contact/">Me contacter</a></div></nav>
 <main>
 <div class="rang r1">
 <a class="k apropos" href="/a-propos/"><img class="o" src="/_pv/accueil/avatar.svg" alt="Avatar dessiné de Paul Villard"><img class="w" src="/_pv/accueil/avatar-clin.svg" alt=""><span class="n">À propos</span><svg class="f" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5 12 2M3.5 1.5h9v9"/></svg></a>
@@ -146,7 +146,7 @@ document.getElementById("theme").onclick=function(){var t=H.getAttribute("frames
 var bu=document.getElementById("burger"),reste=[document.querySelector("main"),document.querySelector("footer")];
 function menu(o){ouvert=o;if(!o)relance();H.classList.toggle("ouvert",o);bu.setAttribute("aria-expanded",o);bu.setAttribute("aria-label",o?bu.dataset.fermer:bu.dataset.ouvrir);reste.forEach(function(e){e.inert=o})}
 bu.onclick=function(){menu(!ouvert)};
-document.getElementById("menu").onclick=function(e){if(!e.target.closest("a"))menu(false)};
+document.getElementById("menu").onclick=function(e){var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();a=null;scrollTo(0,0)}if(!a)menu(false)};
 // menu ouvert : la page ne défile pas, mais sa barre de défilement reste en place (la cacher décalait les cartes)
 ["wheel","touchmove"].forEach(function(n){addEventListener(n,function(e){if(ouvert&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation()}},{passive:false,capture:true})});
 addEventListener("keydown",function(e){if(!ouvert)return;if(e.key==="Escape"){menu(false);bu.focus()}else if(/^(Page|Arrow|Home$|End$)/.test(e.key)||e.key===" "&&!e.target.closest("a,button"))e.preventDefault()});
