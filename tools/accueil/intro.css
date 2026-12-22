@@ -1,0 +1,23 @@
+
+/* intro de l'accueil : jouée une fois par visite. Sans la classe intro-on (posée dans <head>), elle n'existe pas */
+html{overflow-anchor:none}.intro{display:none}.intro-on .intro{display:block}.intro-on{overflow-x:clip}
+.intro-on .scene{position:relative;overflow-x:clip}.intro-on .ecran{position:sticky;top:0}
+/* pendant l'intro : ni maison, ni nom, ni menu ; la langue et le thème restent */
+.maison,#burger{transition:opacity .4s,scale .5s cubic-bezier(.2,.8,.2,1),visibility 0s}.intro-on .maison,.intro-on #burger{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.haut header{color:var(--t)}.haut #theme{background:color-mix(in srgb,var(--t) 25%,transparent)}.haut #theme:before{background:var(--t)}.haut header:before{opacity:0!important}
+.intro{--barre:0px;position:absolute;left:0;top:0;width:100%;height:100vh;z-index:5;overflow:clip;background:var(--c);color:var(--t)}
+/* sur téléphone, la barre d'adresse se replie : le fond couvre la grande hauteur, le texte reste dans la petite */
+@supports(height:1lvh){.intro{height:100lvh;--barre:calc(100lvh - 100svh)}}
+.intro .txt{position:absolute;z-index:2;left:32px;bottom:calc(var(--barre) + max(56px,8svh));width:min(56%,900px);will-change:transform}
+.intro h2{font-family:var(--titre);font-weight:600;font-size:clamp(56px,9.4vw,172px);line-height:.95;letter-spacing:-.055em}
+.moi{display:block;white-space:nowrap}.moi i{display:inline-block;font-style:normal;animation:monte .7s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(.15s + var(--i)*.035s)}
+@keyframes monte{from{transform:translateY(.7em);opacity:0}}
+.mot{display:block;overflow:visible;width:3.3em;margin-top:.02em}.mot path{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.intro .bas{font-weight:600;line-height:1.35;font-size:clamp(17px,1.55vw,24px);margin:28px 0 24px;max-width:30em}
+.aller{display:inline-flex;align-items:center;gap:10px;font-weight:600;border-radius:99px;padding:13px 20px;background:var(--t);color:var(--c);transition:scale .5s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.aller:hover{scale:1.05}}
+.intro .bas,.intro .aller{animation:monte .7s cubic-bezier(.2,.9,.2,1) .7s backwards}
+.intro img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.intro .w{opacity:0}.intro.clin .w{opacity:1}.intro.clin .o{opacity:0}
+.crayon{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;visibility:hidden;pointer-events:none;z-index:3}.ecrit .crayon{visibility:visible}.intro .s{visibility:hidden}.ecrit .s{visibility:visible}.ecrit .o{visibility:hidden}
+.plan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plan path{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+@media(max-width:1200px){.intro .bas{max-width:46vw}}
+@media(max-width:560px){.intro .txt{left:16px;right:16px;width:auto;bottom:calc(var(--barre) + 40px)}.intro h2{font-size:17.4vw}.mot{width:3.5em}.intro .bas{margin:16px 0 18px;max-width:none}}

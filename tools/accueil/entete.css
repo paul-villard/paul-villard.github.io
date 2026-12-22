@@ -1,9 +1,12 @@
 /* en-tête et menu des autres pages : mêmes réglages que l'accueil (style.css). Remplace l'en-tête Framer, illisible au défilement */
 .framer-e3v91k-container{display:none!important}
+/* charte : une seule police de titre, graisse 600 partout ; cartes et grands visuels arrondis à 26 px */
+.framer-text.framer-styles-preset-kavgul,.framer-text.framer-styles-preset-1gas3yb,.framer-text.framer-styles-preset-157lx9s,.framer-text.framer-styles-preset-1pku1h6{--framer-font-family:var(--pv-titre)!important;--framer-font-weight:600!important}
+.framer-2s5ln .framer-1nmepra,.framer-IPrSn :is(.framer-jwnf1f,.framer-1c5ukfz,.framer-1wh8mhl,.framer-182oqju,.framer-dh7gcq,.framer-2kom3r,.framer-1fg0yzc,.framer-2rky3f,.framer-pyjzid,.framer-10uc5dv,.framer-1hy48j9){border-radius:26px!important}
 @font-face{font-family:"PV Sauce";src:url(/_fc/assets/O2R7AhA6wjBk0GHLJl0N8fqxN0.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"PV Sauce";src:url(/_fc/assets/FU5SehNS0gqCfI1z9VMQFQ9kps.woff2) format("woff2");font-weight:600;font-display:swap}
-#pv-tete{--f:#000;--x:#fff;color:var(--x);font:500 16px/1.4 "PV Sauce",system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
-#pv-tete[data-t=light]{--f:#eee;--x:#000}
+:root{--pv-titre:"Open Sauce Sans","Open Sauce Sans Placeholder",sans-serif}#pv-tete{--f:#0c0e13;--x:#f1f2f5;color:var(--x);font:500 16px/1.4 "PV Sauce",system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+#pv-tete[data-t=light]{--f:#f1f2f5;--x:#0c0e13}
 :where(#pv-tete) *{box-sizing:border-box;margin:0}#pv-tete a{color:inherit;text-decoration:none}
 #pv-tete button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 #pv-tete :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
@@ -23,7 +26,7 @@
 .pv-menu:before,.pv-menu div{position:absolute;inset:0;clip-path:inset(0 0 100% 0 round 0 0 26px 26px);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
 .pv-menu:before{content:"";background:color-mix(in srgb,var(--f) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3)}
 .pv-menu div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px}
-.pv-menu a{font-size:min(12vw,10svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1),scale .5s cubic-bezier(.2,.8,.2,1)}
+.pv-menu a{font-family:var(--pv-titre),"PV Sauce";font-size:min(12vw,10svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1),scale .5s cubic-bezier(.2,.8,.2,1)}
 .pv-ouvert .pv-menu{visibility:visible;transition:none}.pv-ouvert .pv-menu:before,.pv-ouvert .pv-menu div{clip-path:inset(0 0 0 0 round 0)}.pv-ouvert .pv-menu a{transform:none}
 @media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35}.pv-ouvert .pv-menu a:hover{scale:1.05}.pv-burger:hover,.pv-theme:hover{scale:1.15}}.pv-burger,.pv-theme{transition:scale .5s cubic-bezier(.2,.8,.2,1)}@media(max-width:560px){.pv-menu a{transform-origin:0 50%}}
 @media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu div{align-items:center;text-align:center;padding:72px 24px}}
@@ -41,7 +44,7 @@
 .pvt-tel>.pvt-b{align-items:flex-end;padding-bottom:38px;background:none}
 .pvt-b span{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--pt);color:var(--pc);white-space:nowrap;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .pvt-b svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pvt .pvt-q{position:absolute;right:240px;top:14px;z-index:61;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#111;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pvt .pvt-q{position:absolute;right:240px;top:14px;z-index:61;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;background:#f1f2f5;color:#0c0e13;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .pvt-on>.pvt-q{display:flex}.pvt-tel>.pvt-q{right:auto;left:calc(50% + 42px);top:calc(100% + 21px)}
 .pvt-b:focus-visible,.pvt-q:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
 @media(hover:hover){.pvt-b:hover span,.pvt-q:hover{transform:scale(1.05)}.pvt-b:hover svg{transform:translate(3px,-3px)}}

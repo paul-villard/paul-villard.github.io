@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="{{lang}}" framestack-theme="dark"><head>
 {{metas}}
-<script>(function(){var m=document.cookie.match(/(?:^|; )framestack-theme=(light|dark|deviceTheme)/),t=m?m[1]:"dark";if(t==="deviceTheme")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("framestack-theme",t)})()</script>
+<script>(function(){var m=document.cookie.match(/(?:^|; )framestack-theme=(light|dark|deviceTheme)/),t=m?m[1]:"dark";if(t==="deviceTheme")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("framestack-theme",t);try{if(/[?&]intro\b/.test(location.search))sessionStorage.removeItem("pv-intro");if(!sessionStorage.getItem("pv-intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("intro-on","haut")}catch(e){}})()</script>
 <link rel="preload" href="/_fc/assets/FU5SehNS0gqCfI1z9VMQFQ9kps.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/_pv/accueil/fishdex.webp" as="image">
-<style>{{css}}</style>
+<style>{{css}}{{css_intro}}</style>
 </head><body>
 <h1 class="sr">Paul Villard, {{role}}</h1>
-<div class="ecran">
+<div class="scene"><div class="ecran">
+<section class="intro" aria-label="{{presentation}}"><img class="o" src="/_pv/accueil/avatar.svg" alt="{{avatar}}"><img class="w" src="/_pv/accueil/avatar-clin.svg" alt=""><img class="s" src="/_pv/accueil/avatar-sans.svg" alt=""><svg class="crayon" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g><g fill="#16181D" stroke="#16181D" stroke-width="31"><rect x="-6" y="-34" width="12" height="61" rx="3"/><polygon points="-6,-34 6,-34 0,-50"/></g><g fill="#fff" stroke="#fff" stroke-width="18"><rect x="-6" y="-34" width="12" height="61" rx="3"/><polygon points="-6,-34 6,-34 0,-50"/></g><g stroke="#16181D" stroke-width="3.5">
+    <rect x="-6" y="-34" width="12" height="48" fill="#2D5BD8"/>
+    <rect x="-6" y="14" width="12" height="6" fill="#C9CCD3"/>
+    <path d="M-6 20 L6 20 L6 24 C6 27 4 28 0 28 C-4 28 -6 27 -6 24 Z" fill="#F6B8C8"/>
+    <polygon points="-6,-34 6,-34 0,-48" fill="#F2D3A2"/>
+    <polygon points="-2.2,-41.5 2.2,-41.5 0,-48" fill="#16181D" stroke-width="2"/>
+  </g></g></svg><svg class="plan" aria-hidden="true"></svg>
+<div class="txt"><h2 aria-label="{{moi}} Paul."><span class="moi" aria-hidden="true">{{moi_lettres}}</span><svg class="mot" viewBox="-6 -12 256 126" aria-hidden="true"><path class="a" d="M22 6C20 40 17 74 12 104"/><path class="a" d="M2 26C18 2 64 -4 67 24C69 48 42 60 17 57"/><path class="a" d="M114 58C100 45 78 56 75 78C73 99 89 106 101 94C109 86 113 70 115 56C113 74 111 90 115 98C119 105 128 99 133 88C138 78 142 66 143 55C139 74 137 99 151 101C165 102 173 78 176 55C174 73 172 92 177 99C182 105 191 97 197 85C208 62 217 30 213 11C210 -4 200 3 198 26C195 56 194 88 203 99C208 104 215 101 220 95"/><path class="a" d="M240 99L240.1 99"/></svg></h2><p class="bas">{{bas}}</p><button class="aller" type="button">{{voir_projets}} <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 1v11M2 7.5 7 12.5l5-5"/></svg></button></div></section>
 <header><a class="maison" href="{{base}}" aria-current="page" aria-label="Paul Villard, {{accueil}}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 7.6 8 2.2l6.5 5.4M3.5 6v7.5h9V6"/></svg><b>Paul Villard</b></a><nav><a class="langue" href="{{autre}}" hreflang="{{autre_lang}}" lang="{{autre_lang}}" aria-label="{{autre_label}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>{{autre_code}}</a><button id="theme" type="button" aria-label="{{theme}}"></button><button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ouvrir}}" data-ouvrir="{{ouvrir}}" data-fermer="{{fermer}}"><i></i><i></i></button></nav></header>
 <nav class="menu" id="menu" aria-label="Menu"><div><a href="{{base}}" aria-current="page">{{accueil}}</a><a href="{{base}}portfolio/">{{projets}}</a><a href="{{base}}a-propos/">{{apropos}}</a><a href="{{base}}logiciels/">{{logiciels}}</a><a href="{{base}}cv/">CV</a><a href="{{base}}contact/">{{contacter}}</a></div></nav>
 <main>
@@ -23,12 +31,12 @@
 <a class="k logiciels" href="{{base}}logiciels/"><span class="bande" aria-hidden="true"><span>{{logos}}</span></span><b class="n">{{logiciels}}</b>{{fleche}}</a>
 <a class="k cv" href="{{base}}cv/"><img src="/_pv/accueil/cv-{{lang}}.webp" alt=""><span class="n">CV</span>{{fleche}}</a>
 </div>
-</main></div>
+</main></div></div>
 <footer>
 <div><span>{{email}}</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=paul.villard77@gmail.com" target="_blank" rel="noopener">paul.villard77@gmail.com</a></div>
-<div><span>{{tel}}</span><a href="tel:+33780477860">(+33) 7 80 47 78 60</a></div>
 <div><span>Instagram</span><a href="https://www.instagram.com/paul.v.design/?hl=fr" target="_blank" rel="noopener">@paul.v.design</a></div>
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/paul-villard-618584443" target="_blank" rel="noopener">@paul.villard</a></div>
 </footer>
 <script>{{js}}</script>
+<script>{{js_intro}}</script>
 </body></html>

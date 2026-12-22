@@ -33,6 +33,5 @@ Je conçois des expériences numériques intuitives, centrées sur l'utilisateur
 Un projet en tête ou une opportunité de collaboration ? N'hésitez pas à me contacter !
 
 - **Email** : [paul.villard77@gmail.com](mailto:paul.villard77@gmail.com)
-- **Téléphone** : +33 7 80 47 78 60
 - **LinkedIn** : [Paul VILLARD](https://www.linkedin.com/in/paul-villard-618584443)
 - **Instagram** : [@paul.v.design](https://instagram.com/paul.v.design)

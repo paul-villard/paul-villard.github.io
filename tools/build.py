@@ -36,5 +36,4 @@ for p in paths:
     open(os.path.join(d,'index.html'),'w').write(clean(h))
 for f in ['robots.txt','sitemap.xml','sitemap_fr.xml','sitemap_en.xml']:
     open(os.path.join(OUT,f),'w').write(open(RAW+'/'+f).read().replace(OLD,BASE))
-open(os.path.join(OUT,'.nojekyll'),'w').write('')
 print('ok')

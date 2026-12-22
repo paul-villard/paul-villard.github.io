@@ -1,0 +1,3 @@
+# GitHub Pages : ce qui est publié sur le site, et ce qui reste seulement dans le dépôt
+include: [_fc, _pv]
+exclude: [tools, CLAUDE.md, README.md, LICENSE]

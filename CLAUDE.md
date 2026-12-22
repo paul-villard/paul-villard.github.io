@@ -30,7 +30,10 @@ python3 tools/etudes.py          # blocs ajoutés hors Framer (retour de l'ensei
 python3 tools/stage.py           # dates du stage recherché (6 mois, dès sept. ou oct. 2027)
 python3 tools/couvertures.py     # image de chaque projet : couleur unie et mock-up de l'accueil
 python3 tools/corrections.py     # corrections de l'audit (Précédent/Suivant, AppelGame, gris, descriptions d'images)
-python3 tools/accueil.py         # EN DERNIER : accueil fait main (/ et /en/), textes et couleurs dans ce fichier, page dans tools/accueil/
+python3 tools/securite.py        # téléphone retiré, pdf.js à jour, anti-spam du formulaire
+python3 tools/indexation.py      # barre finale dans le sitemap, les canoniques et les hreflang
+python3 tools/accueil.py         # accueil fait main (/ et /en/), textes et couleurs dans ce fichier, page dans tools/accueil/
+python3 tools/charte.py          # EN DERNIER : noir et blanc teintés, couleurs inutiles et Open Sauce Two retirées
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
 ```
 
@@ -40,6 +43,7 @@ Le premier argument de `build.py` est l'URL publique finale, **sans slash final*
 
 - Contenu : `tools/etudes/colorz.<fr|en>.html` (bloc `.cz`), style et animation dans `tools/etudes.css` et `tools/etudes.js` (fonction `film`), images dans `_pv/colorz/` (`tools/images_colorz.py`).
 - La classe `pv-colorz` posée sur `<html>` masque les textes et images Framer remplacés. Après une modif : `etudes.py`, puis `accueil.py`.
+- Intro de l'accueil : `tools/accueil/intro.css` et `intro.js`, jouée une fois par visite ; `/?intro` la rejoue.
 - Pour tester en local, ouvrir `127.0.0.1`, pas `localhost` : sinon les modules Framer sont bloqués.
 
 ## Correctifs appliqués par `build.py` (à conserver)
@@ -62,6 +66,13 @@ Le premier argument de `build.py` est l'URL publique finale, **sans slash final*
 - Le hook retire les champs anti-spam Framer (`__framer_*`). Si `__framer_2` (nombre de champs pièges remplis) est > 0, l'envoi est ignoré (spam). Les cases cochées sont regroupées dans « Vous me contactez pour », et l'e-mail est passé en champ `email` pour pouvoir répondre directement.
 - **FormSubmit a été abandonné** : le service ne répondait plus.
 - Web3Forms bloque les IP de serveurs/datacenters (challenge Cloudflare). Pour tester un vrai envoi, il faut passer par un vrai navigateur, pas un navigateur headless dans le cloud.
+
+## Sécurité (22/12/2026)
+
+- Le téléphone de Paul n'apparaît que dans les CV PDF : ne pas le remettre dans les pages ni le README.
+- `_config.yml` : `tools/`, `CLAUDE.md`, `README.md` et `LICENSE` ne sont pas publiés sur le site. Ne pas recréer `.nojekyll`, il annulerait ce réglage.
+- Formulaire : envoi refusé moins de 3 s après le chargement, et au-delà de 3 messages en 10 minutes.
+- `_pv/pdfjs/` : pdf.js 4.10.38 (npm `pdfjs-dist`, version legacy).
 
 ## Points d'attention
 
