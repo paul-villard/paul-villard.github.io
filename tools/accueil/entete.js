@@ -5,7 +5,7 @@ function theme(){T.dataset.t=lu()}
 q(".pv-theme").onclick=function(){var t=lu()==="light"?"dark":"light";document.cookie="framestack-theme="+t+"; path=/; max-age=31536000";H.setAttribute("framestack-theme",t);document.body.setAttribute("framestack-theme",t);theme()};
 new MutationObserver(theme).observe(H,{attributes:true,attributeFilter:["framestack-theme"]});theme();
 // lien retour et langue selon la page (Framer change de page sans recharger)
-function page(){var p=location.pathname.replace(/(.)\/$/,"$1"),en=/^\/en(\/|$)/.test(p),b=en?"/en/":"/",pr=/\/portfolio\/./.test(p);re.href=pr?b+"portfolio/":b;re.classList.toggle("pv-r",pr);re.querySelector("b").textContent=pr?X[en?1:0]:"Paul Villard";q(".pv-maison").href=b;q(".pv-maison").hidden=pr;
+function page(){var p=location.pathname.replace(/(.)\/$/,"$1"),en=/^\/en(\/|$)/.test(p),b=en?"/en/":"/",pr=/\/portfolio\/./.test(p);re.href=pr?b+"portfolio/":b;re.classList.toggle("pv-r",pr);re.querySelector("b").textContent=pr?X[en?1:0]:"Paul Villard";if(pr)re.removeAttribute("aria-label");else re.setAttribute("aria-label","Paul Villard, "+(en?"Home":"Accueil"));
 var r=p.replace(/^\/en(?=\/|$)/,"")||"/";r=en?r.replace("cover-redesign","refonte-de-couvertures"):r.replace("refonte-de-couvertures","cover-redesign");la.href=P404?"/en/":en?r:"/en"+(r==="/"?"/":r);
 T.querySelectorAll(".pv-menu a").forEach(function(a){if(a.pathname.replace(/\/$/,"")===p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 var o=history.pushState;history.pushState=function(){var r=o.apply(this,arguments);menu(false);page();return r};addEventListener("popstate",function(){menu(false);page()});
