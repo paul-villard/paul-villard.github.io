@@ -33,6 +33,7 @@ python3 tools/couvertures.py     # image de chaque projet : couleur unie et mock
 python3 tools/corrections.py     # corrections de l'audit (Précédent/Suivant, AppelGame, gris, descriptions d'images)
 python3 tools/securite.py        # téléphone retiré, pdf.js à jour, anti-spam du formulaire
 python3 tools/indexation.py      # barre finale dans le sitemap, les canoniques et les hreflang
+python3 tools/titres.py          # un titre principal (H1) sur chaque page, HTML et modules JS
 python3 tools/accueil.py         # accueil fait main (/ et /en/), textes et couleurs dans ce fichier, page dans tools/accueil/
 python3 tools/charte.py          # EN DERNIER : noir et blanc teintés, couleurs inutiles et Open Sauce Two retirées
 git add -A && git commit -m "Mise à jour depuis Framer" && git push
