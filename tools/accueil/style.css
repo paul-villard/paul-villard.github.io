@@ -20,14 +20,16 @@ header{position:relative;z-index:20}
 #burger{position:relative;width:28px;height:18px}#burger:after{content:"";position:absolute;inset:-13px -8px}
 #burger i{position:absolute;left:0;top:8px;width:28px;height:2px;border-radius:2px;background:currentColor;transform:translateY(-4px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}#burger i+i{transform:translateY(4px)}
 .ouvert #burger i{transform:rotate(45deg)}.ouvert #burger i+i{transform:rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px;visibility:hidden;transition:visibility 0s .45s}
-.menu:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--fond) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3);opacity:0;transition:opacity .45s}
-.menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.ouvert .menu{visibility:visible;transition:none}.ouvert .menu:before{opacity:1}.ouvert .menu a{opacity:1;transform:none;transition-duration:.45s,.6s}
-.ouvert .menu a:nth-child(2){transition-delay:.05s}.ouvert .menu a:nth-child(3){transition-delay:.1s}.ouvert .menu a:nth-child(4){transition-delay:.15s}.ouvert .menu a:nth-child(5){transition-delay:.2s}
-@media(hover:hover){.ouvert .menu:has(a:hover) a:not(:hover){opacity:.35;transition-delay:0s;transition-duration:.25s}}
-@media(min-width:561px){#burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.menu{align-items:center;text-align:center;padding:72px calc(24px + var(--barre,0px)) 72px 24px}}
-.ouvert{overflow:hidden}.ouvert .bande>span{animation-play-state:paused}
+/* store : le flou et les rubriques sont découpés par le même bord, qui descend à l'ouverture et remonte à la fermeture. Jamais de fondu ni de changement de largeur : la page derrière ne bouge pas */
+.menu{position:fixed;inset:0;z-index:10;visibility:hidden;overscroll-behavior:contain;touch-action:none;transition:visibility 0s .6s}
+.menu:before,.menu div{position:absolute;inset:0;clip-path:inset(0 0 100% 0 round 0 0 26px 26px);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
+.menu:before{content:"";background:color-mix(in srgb,var(--fond) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3)}
+.menu div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px}
+.menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1)}
+.ouvert .menu{visibility:visible;transition:none}.ouvert .menu:before,.ouvert .menu div{clip-path:inset(0 0 0 0 round 0)}.ouvert .menu a{transform:none}
+@media(hover:hover){.ouvert .menu:has(a:hover) a:not(:hover){opacity:.35}}
+@media(min-width:561px){#burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.menu div{align-items:center;text-align:center;padding:72px 24px}}
+.ouvert .bande>span{animation-play-state:paused}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.menu:before{background:var(--fond)}}
 /* espacements par multiples de 8 : 32 px autour de la page, 24 px entre les cartes = 24 px à l'intérieur ; grille de 4 colonnes, les bords s'alignent d'une rangée à l'autre */
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;padding:0 32px 32px}

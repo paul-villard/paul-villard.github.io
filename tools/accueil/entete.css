@@ -7,8 +7,8 @@
 :where(#pv-tete) *{box-sizing:border-box;margin:0}#pv-tete a{color:inherit;text-decoration:none}
 #pv-tete button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 #pv-tete :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
-.pv-h{position:fixed;top:0;left:0;right:var(--barre-o,0px);z-index:1002;display:flex;align-items:center;padding:24px 32px;white-space:nowrap}
-.pv-h:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);transition:opacity .3s}
+.pv-h{position:fixed;top:0;left:0;right:0;z-index:1002;display:flex;align-items:center;padding:24px 32px;white-space:nowrap}
+.pv-h:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);transition:opacity .2s .45s}
 .pv-accueil{width:205px;display:flex;align-items:center;gap:10px}.pv-accueil b{font-weight:500}.pv-accueil svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pv-accueil:hover svg{transform:translateX(-4px)}}
 .pv-d{margin-left:auto;display:flex;align-items:center;gap:clamp(24px,4vw,56px)}.pv-langue{display:flex;align-items:center;gap:6px}
@@ -17,15 +17,16 @@
 [data-t=dark] .pv-theme:before{transform:translateX(14px)}
 .pv-burger{position:relative;width:28px;height:18px}.pv-burger:after{content:"";position:absolute;inset:-13px -8px}
 .pv-burger i{position:absolute;left:0;top:8px;width:28px;height:2px;border-radius:2px;background:currentColor;transform:translateY(-4px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.pv-burger i+i{transform:translateY(4px)}
-.pv-menu{position:fixed;inset:0;z-index:1001;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px;visibility:hidden;transition:visibility 0s .45s}
-.pv-menu:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3);opacity:0;transition:opacity .45s}
-.pv-menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.pv-ouvert{overflow:hidden!important}
-.pv-ouvert .pv-h:before{opacity:0}.pv-ouvert .pv-burger i{transform:rotate(45deg)}.pv-ouvert .pv-burger i+i{transform:rotate(-45deg)}
-.pv-ouvert .pv-menu{visibility:visible;transition:none}.pv-ouvert .pv-menu:before{opacity:1}.pv-ouvert .pv-menu a{opacity:1;transform:none;transition-duration:.45s,.6s}
-.pv-ouvert .pv-menu a:nth-child(2){transition-delay:.05s}.pv-ouvert .pv-menu a:nth-child(3){transition-delay:.1s}.pv-ouvert .pv-menu a:nth-child(4){transition-delay:.15s}.pv-ouvert .pv-menu a:nth-child(5){transition-delay:.2s}
-@media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35;transition-delay:0s;transition-duration:.25s}}
-@media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu{align-items:center;text-align:center;padding:72px calc(24px + var(--barre,0px)) 72px 24px}}
+.pv-ouvert .pv-h:before{opacity:0;transition-delay:0s}.pv-ouvert .pv-burger i{transform:rotate(45deg)}.pv-ouvert .pv-burger i+i{transform:rotate(-45deg)}
+/* store : le flou et les rubriques sont découpés par le même bord, qui descend à l'ouverture et remonte à la fermeture. Jamais de fondu ni de changement de largeur : la page derrière ne bouge pas */
+.pv-menu{position:fixed;inset:0;z-index:1001;visibility:hidden;overscroll-behavior:contain;touch-action:none;transition:visibility 0s .6s}
+.pv-menu:before,.pv-menu div{position:absolute;inset:0;clip-path:inset(0 0 100% 0 round 0 0 26px 26px);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
+.pv-menu:before{content:"";background:color-mix(in srgb,var(--f) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3)}
+.pv-menu div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px}
+.pv-menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1)}
+.pv-ouvert .pv-menu{visibility:visible;transition:none}.pv-ouvert .pv-menu:before,.pv-ouvert .pv-menu div{clip-path:inset(0 0 0 0 round 0)}.pv-ouvert .pv-menu a{transform:none}
+@media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35}}
+@media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu div{align-items:center;text-align:center;padding:72px 24px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pv-menu:before,.pv-h:before{background:var(--f)}}
 @media(max-width:760px){.pv-h{padding:18px 16px}.pv-accueil{width:auto;margin-right:12px;gap:7px}.pv-d{gap:14px}}
 @media(max-width:400px){#pv-tete .pv-h{font-size:13px}.pv-d{gap:10px}}

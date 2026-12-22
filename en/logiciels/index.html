@@ -100,8 +100,8 @@ var o=history.pushState;history.pushState=function(s,t,u){var c=u!=null&&accueil
 :where(#pv-tete) *{box-sizing:border-box;margin:0}#pv-tete a{color:inherit;text-decoration:none}
 #pv-tete button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 #pv-tete :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
-.pv-h{position:fixed;top:0;left:0;right:var(--barre-o,0px);z-index:1002;display:flex;align-items:center;padding:24px 32px;white-space:nowrap}
-.pv-h:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);transition:opacity .3s}
+.pv-h{position:fixed;top:0;left:0;right:0;z-index:1002;display:flex;align-items:center;padding:24px 32px;white-space:nowrap}
+.pv-h:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);transition:opacity .2s .45s}
 .pv-accueil{width:205px;display:flex;align-items:center;gap:10px}.pv-accueil b{font-weight:500}.pv-accueil svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pv-accueil:hover svg{transform:translateX(-4px)}}
 .pv-d{margin-left:auto;display:flex;align-items:center;gap:clamp(24px,4vw,56px)}.pv-langue{display:flex;align-items:center;gap:6px}
@@ -110,15 +110,16 @@ var o=history.pushState;history.pushState=function(s,t,u){var c=u!=null&&accueil
 [data-t=dark] .pv-theme:before{transform:translateX(14px)}
 .pv-burger{position:relative;width:28px;height:18px}.pv-burger:after{content:"";position:absolute;inset:-13px -8px}
 .pv-burger i{position:absolute;left:0;top:8px;width:28px;height:2px;border-radius:2px;background:currentColor;transform:translateY(-4px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.pv-burger i+i{transform:translateY(4px)}
-.pv-menu{position:fixed;inset:0;z-index:1001;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px;visibility:hidden;transition:visibility 0s .45s}
-.pv-menu:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3);opacity:0;transition:opacity .45s}
-.pv-menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;opacity:0;transform:translateY(24px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.pv-ouvert{overflow:hidden!important}
-.pv-ouvert .pv-h:before{opacity:0}.pv-ouvert .pv-burger i{transform:rotate(45deg)}.pv-ouvert .pv-burger i+i{transform:rotate(-45deg)}
-.pv-ouvert .pv-menu{visibility:visible;transition:none}.pv-ouvert .pv-menu:before{opacity:1}.pv-ouvert .pv-menu a{opacity:1;transform:none;transition-duration:.45s,.6s}
-.pv-ouvert .pv-menu a:nth-child(2){transition-delay:.05s}.pv-ouvert .pv-menu a:nth-child(3){transition-delay:.1s}.pv-ouvert .pv-menu a:nth-child(4){transition-delay:.15s}.pv-ouvert .pv-menu a:nth-child(5){transition-delay:.2s}
-@media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35;transition-delay:0s;transition-duration:.25s}}
-@media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu{align-items:center;text-align:center;padding:72px calc(24px + var(--barre,0px)) 72px 24px}}
+.pv-ouvert .pv-h:before{opacity:0;transition-delay:0s}.pv-ouvert .pv-burger i{transform:rotate(45deg)}.pv-ouvert .pv-burger i+i{transform:rotate(-45deg)}
+/* store : le flou et les rubriques sont découpés par le même bord, qui descend à l'ouverture et remonte à la fermeture. Jamais de fondu ni de changement de largeur : la page derrière ne bouge pas */
+.pv-menu{position:fixed;inset:0;z-index:1001;visibility:hidden;overscroll-behavior:contain;touch-action:none;transition:visibility 0s .6s}
+.pv-menu:before,.pv-menu div{position:absolute;inset:0;clip-path:inset(0 0 100% 0 round 0 0 26px 26px);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
+.pv-menu:before{content:"";background:color-mix(in srgb,var(--f) 45%,transparent);-webkit-backdrop-filter:blur(48px) saturate(1.3);backdrop-filter:blur(48px) saturate(1.3)}
+.pv-menu div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 24px 32px}
+.pv-menu a{font-size:min(12vw,11svh,112px);line-height:1.14;letter-spacing:-.05em;font-weight:600;transform:translateY(-14svh);transition:opacity .25s,transform .6s cubic-bezier(.76,0,.24,1)}
+.pv-ouvert .pv-menu{visibility:visible;transition:none}.pv-ouvert .pv-menu:before,.pv-ouvert .pv-menu div{clip-path:inset(0 0 0 0 round 0)}.pv-ouvert .pv-menu a{transform:none}
+@media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35}}
+@media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu div{align-items:center;text-align:center;padding:72px 24px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pv-menu:before,.pv-h:before{background:var(--f)}}
 @media(max-width:760px){.pv-h{padding:18px 16px}.pv-accueil{width:auto;margin-right:12px;gap:7px}.pv-d{gap:14px}}
 @media(max-width:400px){#pv-tete .pv-h{font-size:13px}.pv-d{gap:10px}}
@@ -127,7 +128,7 @@ var o=history.pushState;history.pushState=function(s,t,u){var c=u!=null&&accueil
 @media print{#pv-tete{display:none}}
 </style>
 <header class="pv-h"><a class="pv-accueil" href="/en/"><svg viewBox="0 0 16 12" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 1 1 6l5 5M1 6h14.5"/></svg><b>Home</b></a><span>UX/UI Student</span><div class="pv-d"><a class="pv-langue" href="/" hreflang="fr" lang="fr" aria-label="Voir le site en français"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>FR</a><button class="pv-theme" type="button" aria-label="Switch between light and dark theme"></button><button class="pv-burger" type="button" aria-expanded="false" aria-controls="pv-menu" aria-label="Open menu" data-ouvrir="Open menu" data-fermer="Close menu"><i></i><i></i></button></div></header>
-<nav class="pv-menu" id="pv-menu" aria-label="Menu"><a href="/en/portfolio">My projects</a><a href="/en/a-propos">About</a><a href="/en/logiciels">Software</a><a href="/en/cv">CV</a><a href="/en/contact">Contact me</a></nav>
+<nav class="pv-menu" id="pv-menu" aria-label="Menu"><div><a href="/en/portfolio">My projects</a><a href="/en/a-propos">About</a><a href="/en/logiciels">Software</a><a href="/en/cv">CV</a><a href="/en/contact">Contact me</a></div></nav>
 <script>(function(){var H=document.documentElement,T=document.getElementById("pv-tete"),q=function(s){return T.querySelector(s)},bu=q(".pv-burger"),re=q(".pv-accueil"),la=q(".pv-langue"),ouvert=false,X=[["Accueil","Retour"],["Home","Back"]],P404=false;
 // thème : même cookie et mêmes attributs que Framer
 function lu(){var a=H.getAttribute("framestack-theme")||(document.cookie.match(/(?:^|; )framestack-theme=(\w+)/)||[])[1]||"dark";return a==="deviceTheme"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):a}
@@ -139,13 +140,14 @@ function page(){var p=location.pathname.replace(/(.)\/$/,"$1"),en=/^\/en(\/|$)/.
 var r=p.replace(/^\/en(?=\/|$)/,"")||"/";r=en?r.replace("cover-redesign","refonte-de-couvertures"):r.replace("refonte-de-couvertures","cover-redesign");la.href=P404?"/en/":en?r:"/en"+(r==="/"?"/":r);
 T.querySelectorAll(".pv-menu a").forEach(function(a){if(a.pathname===p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 var o=history.pushState;history.pushState=function(){var r=o.apply(this,arguments);menu(false);page();return r};addEventListener("popstate",function(){menu(false);page()});
-function menu(v){if(v===ouvert)return;ouvert=v;var w=innerWidth-H.clientWidth+"px";if(v)H.style.setProperty("--barre",w);H.style.setProperty("--barre-o",v?w:"0px");H.style.paddingRight=v?w:"";H.classList.toggle("pv-ouvert",v);bu.setAttribute("aria-expanded",v);bu.setAttribute("aria-label",v?bu.dataset.fermer:bu.dataset.ouvrir);document.getElementById("main").inert=v}
+function menu(v){if(v===ouvert)return;ouvert=v;H.classList.toggle("pv-ouvert",v);bu.setAttribute("aria-expanded",v);bu.setAttribute("aria-label",v?bu.dataset.fermer:bu.dataset.ouvrir);document.getElementById("main").inert=v}
 bu.onclick=function(){menu(!ouvert)};
-q(".pv-menu").onclick=function(e){if(e.target===this)menu(false)};
+q(".pv-menu").onclick=function(e){if(!e.target.closest("a"))menu(false)};
 // un lien de l'en-tête recharge toujours la page
 T.addEventListener("click",function(e){if(e.target.closest("a")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)window.pvPlein=true});
-["wheel","touchmove"].forEach(function(n){T.addEventListener(n,function(e){if(ouvert)e.stopPropagation()},{passive:true})});
-addEventListener("keydown",function(e){if(e.key==="Escape"&&ouvert){menu(false);bu.focus()}});
+// menu ouvert : la page ne défile pas, mais sa barre de défilement reste en place (la cacher décalait les cartes)
+["wheel","touchmove"].forEach(function(n){addEventListener(n,function(e){if(ouvert&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation()}},{passive:false,capture:true})});
+addEventListener("keydown",function(e){if(!ouvert)return;if(e.key==="Escape"){menu(false);bu.focus()}else if(/^(Page|Arrow|Home$|End$)/.test(e.key)||e.key===" "&&!e.target.closest("a,button"))e.preventDefault()});
 addEventListener("pageshow",function(e){window.pvPlein=false;theme();if(e.persisted)menu(false)});page()})();
 </script></div><!--/pv-tete-->
 	
