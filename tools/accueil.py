@@ -26,12 +26,12 @@ PROJETS = [
 ]
 TEXTES = {
     "fr": dict(base="/", accueil="Accueil", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI", ouvrir="Ouvrir le menu", fermer="Fermer le menu",
-               theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", voir="Voir le projet", ecrire="Écrivez-moi",
+               theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", voir="Voir les projets", ecrire="Écrivez-moi",
                contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone",
                presentation="Présentation", moi="Moi, c’est", voir_projets="Voir mes projets",
                bas="Étudiant UX/UI à L’École de design Nantes Atlantique.<br>Je cherche un stage de 6 mois à l’étranger, dès septembre ou octobre 2027."),
     "en": dict(base="/en/", accueil="Home", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student", ouvrir="Open menu", fermer="Close menu",
-               theme="Switch between light and dark theme", apropos="About", projets="My projects", voir="View project", ecrire="Get in touch",
+               theme="Switch between light and dark theme", apropos="About", projets="My projects", voir="View projects", ecrire="Get in touch",
                contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone",
                presentation="Introduction", moi="Hi, I’m", voir_projets="View my projects",
                bas="UX/UI student at L’École de design Nantes Atlantique.<br>Looking for a 6-month internship abroad, starting September or October 2027."),
@@ -51,7 +51,7 @@ for lang, T in TEXTES.items():
     metas = [m for m in re.findall(r"<title>.*?</title>|<meta[^>]*>|<link[^>]*>", tete, flags=re.S)
              if not re.search(r'framer-search|framer-html|name="generator"|preload|rel="stylesheet"|preconnect', m)]
     assert any("canonical" in m for m in metas) and any("google-site" in m for m in metas), "balises Google introuvables"
-    n, page = (6, 0) if lang == "fr" else (7, 1)
+    n = 6 if lang == "fr" else 7
     metas = [m for m in metas if "ld+json" not in m]
     metas.append('<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "Paul Villard", "alternateName": "Portfolio de Paul Villard", "url": "https://paul-villard.github.io/"},
@@ -61,8 +61,8 @@ for lang, T in TEXTES.items():
     v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, logos=LOGOS, css=lire("tools/accueil/style.css"), css_intro=lire("tools/accueil/intro.css"), js_intro=lire("tools/accueil/intro.js"),
              moi_lettres="".join('<i style="--i:%d">%s</i>' % (i, "&nbsp;" if c == " " else c) for i, c in enumerate(T["moi"])),
              js=lire("tools/accueil/script.js").replace("__COULEURS__", json.dumps([[p[4], p[5]] for p in PROJETS])),
-             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s/"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt=""><span class="voir">%s%s</span></a>'
-                              % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], T["voir"], FLECHE) for i, p in enumerate(PROJETS)),
+             diapos="\n".join('<a class="d %s%s" href="%sportfolio/"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt=""><span class="voir">%s%s</span></a>'
+                              % (p[3], "" if i else " on", T["base"], html.escape(p[n][0]), html.escape(p[n][1]), p[2], T["voir"], FLECHE) for i, p in enumerate(PROJETS)),
              onglets="".join('<button type="button" aria-pressed="%s" aria-label="%s">%s</button>' % ("false" if i else "true", p[n][0], p[n][0]) for i, p in enumerate(PROJETS)))
     sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
     ecrire(cible, partage(sortie, lang)); print("ok :", cible)
