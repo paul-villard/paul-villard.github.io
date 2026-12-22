@@ -4,7 +4,7 @@ Paul est étudiant en design UX/UI à L'École de design Nantes Atlantique. Il p
 
 ## Ce qu'est ce dépôt
 
-- Le portfolio est **conçu dans Framer** : https://paulvillard.framer.website/ (projet Framer toujours actif, référencé sur Google).
+- Le portfolio a été **conçu dans Framer**. L'ancien site https://paulvillard.framer.website/ est **dépublié** (constaté le 22/12/2026) pour sortir de Google : **ne pas le republier**.
 - Ce dépôt en est une **copie statique autonome** publiée sur **GitHub Pages** : https://paul-villard.github.io/
   (Pages : branche `main`, dossier `/ (root)`).
 - Objectif de la migration (déc. 2026) : supprimer le badge « Made in Framer » sans payer d'abonnement Framer.
@@ -16,9 +16,10 @@ Paul est étudiant en design UX/UI à L'École de design Nantes Atlantique. Il p
 - `_fc/` : copie locale de toutes les ressources qui étaient sur `framerusercontent.com` (images, vidéos, polices, modules JS, CMS). Le site ne fait **aucune requête vers Framer**. Seules exceptions : Google Fonts (Manrope) dans un composant de code.
 - `tools/` : les scripts de copie.
 
-## Mettre à jour le site après une modification dans Framer
+## Recopier le site depuis Framer (procédure d'archive)
 
-Paul doit d'abord publier dans Framer. Ensuite, depuis la racine du dépôt :
+**Ne pas lancer tant que le site Framer est dépublié** : `fetch_raw.py` lit le site publié, qui répond 404. Le republier le ferait revenir dans Google. Les modifications se font directement dans ce dépôt.
+Si Paul demande quand même une recopie, l'avertir de ce risque d'abord. Ordre des scripts, depuis la racine du dépôt :
 
 ```bash
 python3 tools/fetch_raw.py      # télécharge le HTML de toutes les pages (sitemaps) dans .cache/raw
@@ -78,6 +79,6 @@ Le premier argument de `build.py` est l'URL publique finale, **sans slash final*
 
 ## Points d'attention
 
-- Le projet Framer doit rester publié : c'est la source de la copie.
-- Référencement : la nouvelle adresse doit être ajoutée dans Google Search Console (sitemap : `/sitemap.xml`). Le site Framer et la copie se font concurrence tant que les deux sont en ligne.
+- Le site Framer doit rester **dépublié** : en ligne, il concurrence ce site dans Google. Le projet Framer lui-même peut être gardé comme archive.
+- Référencement : https://paul-villard.github.io/ est validé dans Google Search Console (sitemap : `/sitemap.xml`). Retrait de l'ancienne page Framer demandé à Google le 22/12/2026.
 - Pistes possibles : nom de domaine perso (~10 €/an), mise à jour automatique via GitHub Actions.
