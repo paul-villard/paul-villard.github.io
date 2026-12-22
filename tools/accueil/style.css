@@ -61,7 +61,7 @@ footer span{display:block;font-size:14px;opacity:.65;margin-bottom:2px}footer a{
 @media(max-width:760px){.ecran{height:auto;min-height:0}header{padding:18px 16px}header{white-space:nowrap}.maison{gap:10px}header nav{gap:14px}
 main{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:176px;gap:16px;padding:0 16px 16px}.rang{display:contents}
 .projets{grid-column:span 2;height:440px;order:-1}main{grid-template-rows:440px 250px}.apropos,.contact{grid-column:span 2}
-.d h2{font-size:13.6vw}.cv img{width:42%;left:53%}.d p{left:25px;top:calc(24px + 14vw)}.d img{left:50%;height:112cqh}.d.livre img{height:90cqh}.d.mac img{width:100%;top:60cqh}.barre{bottom:auto;top:calc(54px + 14vw);left:16px;gap:0}
+.d h2{font-size:13.6vw}.cv img{width:40%;top:46cqh;translate:-50% -50%}.d p{left:25px;top:calc(24px + 14vw)}.d img{left:50%;height:112cqh}.d.livre img{height:90cqh}.d.mac img{width:100%;top:60cqh}.barre{bottom:auto;top:calc(54px + 14vw);left:16px;gap:0}
 .logiciels i{width:46px;height:46px;margin-right:10px;border-radius:12px}.logiciels img{width:28px;height:28px}
 .voir{right:16px;top:calc(28px + 14vw);padding:10px 16px}
 .f{bottom:22px}.contact b{font-size:34px}
