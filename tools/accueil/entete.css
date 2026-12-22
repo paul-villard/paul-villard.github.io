@@ -9,7 +9,8 @@
 #pv-tete :focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
 .pv-h{position:fixed;top:0;left:0;right:0;z-index:1002;display:flex;align-items:center;padding:24px 32px;white-space:nowrap}
 .pv-h:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--f) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);transition:opacity .2s .45s}
-.pv-accueil{width:205px;display:flex;align-items:center;gap:10px}.pv-accueil b{font-weight:500}.pv-accueil svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pv-maison{position:relative;display:flex;margin-right:16px}.pv-maison:after{content:"";position:absolute;inset:-12px -8px}.pv-maison svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.pv-maison:hover svg{transform:translateY(-2px)}}
+.pv-accueil:not(.pv-r) svg{display:none}.pv-accueil{width:169px;display:flex;align-items:center;gap:10px}.pv-accueil b{font-weight:500}.pv-accueil svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pv-accueil:hover svg{transform:translateX(-4px)}}
 .pv-d{margin-left:auto;display:flex;align-items:center;gap:clamp(24px,4vw,56px)}.pv-langue{display:flex;align-items:center;gap:6px}
 #pv-tete .pv-theme{width:32px;height:18px;border-radius:9px;position:relative;background:color-mix(in srgb,var(--x) 16%,transparent)}
@@ -28,7 +29,7 @@
 @media(hover:hover){.pv-ouvert .pv-menu:has(a:hover) a:not(:hover){opacity:.35}}
 @media(min-width:561px){.pv-burger{position:absolute;left:calc(50% - 14px);top:calc(50% - 9px)}.pv-menu div{align-items:center;text-align:center;padding:72px 24px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pv-menu:before,.pv-h:before{background:var(--f)}}
-@media(max-width:760px){.pv-h{padding:18px 16px}.pv-accueil{width:auto;margin-right:12px;gap:7px}.pv-d{gap:14px}}
+@media(max-width:760px){.pv-h{padding:18px 16px}.pv-maison{margin-right:10px}.pv-accueil{width:auto;margin-right:12px;gap:7px}.pv-d{gap:14px}}
 @media(max-width:400px){#pv-tete .pv-h{font-size:13px}.pv-d{gap:10px}}
 @media(max-width:359px){.pv-h>span{display:none}}
 @media(prefers-reduced-motion:reduce){#pv-tete *,#pv-tete :before{transition:none!important}}

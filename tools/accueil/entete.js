@@ -5,13 +5,19 @@ function theme(){T.dataset.t=lu()}
 q(".pv-theme").onclick=function(){var t=lu()==="light"?"dark":"light";document.cookie="framestack-theme="+t+"; path=/; max-age=31536000";H.setAttribute("framestack-theme",t);document.body.setAttribute("framestack-theme",t);theme()};
 new MutationObserver(theme).observe(H,{attributes:true,attributeFilter:["framestack-theme"]});theme();
 // lien retour et langue selon la page (Framer change de page sans recharger)
-function page(){var p=location.pathname.replace(/(.)\/$/,"$1"),en=/^\/en(\/|$)/.test(p),b=en?"/en/":"/",pr=/\/portfolio\/./.test(p);re.href=pr?b+"portfolio":b;re.querySelector("b").textContent=X[en?1:0][pr?1:0];
+function page(){var p=location.pathname.replace(/(.)\/$/,"$1"),en=/^\/en(\/|$)/.test(p),b=en?"/en/":"/",pr=/\/portfolio\/./.test(p);re.href=pr?b+"portfolio/":b;re.classList.toggle("pv-r",pr);re.querySelector("b").textContent=pr?X[en?1:0]:"Paul Villard";q(".pv-maison").href=b;
 var r=p.replace(/^\/en(?=\/|$)/,"")||"/";r=en?r.replace("cover-redesign","refonte-de-couvertures"):r.replace("refonte-de-couvertures","cover-redesign");la.href=P404?"/en/":en?r:"/en"+(r==="/"?"/":r);
-T.querySelectorAll(".pv-menu a").forEach(function(a){if(a.pathname===p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+T.querySelectorAll(".pv-menu a").forEach(function(a){if(a.pathname.replace(/\/$/,"")===p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 var o=history.pushState;history.pushState=function(){var r=o.apply(this,arguments);menu(false);page();return r};addEventListener("popstate",function(){menu(false);page()});
 function menu(v){if(v===ouvert)return;ouvert=v;H.classList.toggle("pv-ouvert",v);bu.setAttribute("aria-expanded",v);bu.setAttribute("aria-label",v?bu.dataset.fermer:bu.dataset.ouvrir);document.getElementById("main").inert=v}
 bu.onclick=function(){menu(!ouvert)};
 q(".pv-menu").onclick=function(e){if(!e.target.closest("a"))menu(false)};
+// « Retour » d'un projet : le routeur Framer affiche la page des projets sans recharger (sinon écran vide pendant 1 s). Routeur introuvable ou muet : chargement normal
+function routeur(){try{var m=document.getElementById("main"),k=Object.keys(m).filter(function(x){return/^__reactContainer/.test(x)})[0],p=[m[k]],n=0;while(p.length&&n++<4000){var x=p.pop();if(!x)continue;var v=x.memoizedProps&&x.memoizedProps.value;if(v&&typeof v.navigate==="function"&&v.routes)return v;p.push(x.sibling,x.child)}}catch(e){}}
+re.addEventListener("click",function(e){if(!re.classList.contains("pv-r")||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopPropagation();menu(false);var u=re.href,p=location.pathname,r=routeur(),id=r&&Object.keys(r.routes).filter(function(i){return r.routes[i].path==="/portfolio"})[0];
+function plein(){window.pvPlein=true;location.assign(u)}
+if(!id)return plein();try{r.navigate(id,"")}catch(e){return plein()}
+var n=0,s=setInterval(function(){if(location.pathname!==p&&document.querySelector('#main a[href*="portfolio/"]'))clearInterval(s);else if(++n>15){clearInterval(s);plein()}},100)});
 // un lien de l'en-tête recharge toujours la page
 T.addEventListener("click",function(e){if(e.target.closest("a")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)window.pvPlein=true});
 // menu ouvert : la page ne défile pas, mais sa barre de défilement reste en place (la cacher décalait les cartes)

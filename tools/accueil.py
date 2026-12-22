@@ -24,10 +24,10 @@ PROJETS = [
     ("refonte-de-couvertures", "cover-redesign", "couvertures", "livre", "#23394f", "#fff", ("Couvertures", "Graphisme"), ("Covers", "Graphic design")),
 ]
 TEXTES = {
-    "fr": dict(base="/", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI", ouvrir="Ouvrir le menu", fermer="Fermer le menu",
+    "fr": dict(base="/", accueil="Accueil", autre="/en/", autre_lang="en", autre_code="EN", autre_label="View the site in English", role="Étudiant UX/UI", ouvrir="Ouvrir le menu", fermer="Fermer le menu",
                theme="Changer le thème clair ou sombre", apropos="À propos", projets="Mes projets", voir="Voir le projet", ecrire="Écrivez-moi",
                contacter="Me contacter", avatar="Avatar dessiné de Paul Villard", logiciels="Logiciels", email="E-mail", tel="Téléphone"),
-    "en": dict(base="/en/", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student", ouvrir="Open menu", fermer="Close menu",
+    "en": dict(base="/en/", accueil="Home", autre="/", autre_lang="fr", autre_code="FR", autre_label="Voir le site en français", role="UX/UI Student", ouvrir="Open menu", fermer="Close menu",
                theme="Switch between light and dark theme", apropos="About", projets="My projects", voir="View project", ecrire="Get in touch",
                contacter="Contact me", avatar="Drawn avatar of Paul Villard", logiciels="Software", email="Email", tel="Phone"),
 }
@@ -49,7 +49,7 @@ for lang, T in TEXTES.items():
     n, page = (6, 0) if lang == "fr" else (7, 1)
     v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, logos=LOGOS, css=lire("tools/accueil/style.css"),
              js=lire("tools/accueil/script.js").replace("__COULEURS__", json.dumps([[p[4], p[5]] for p in PROJETS])),
-             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt=""><span class="voir">%s%s</span></a>'
+             diapos="\n".join('<a class="d %s%s" href="%sportfolio/%s/"><h2>%s</h2><p>%s</p><img src="/_pv/accueil/%s.webp" alt=""><span class="voir">%s%s</span></a>'
                               % (p[3], "" if i else " on", T["base"], p[page], html.escape(p[n][0]), html.escape(p[n][1]), p[2], T["voir"], FLECHE) for i, p in enumerate(PROJETS)),
              onglets="".join('<button type="button" aria-pressed="%s" aria-label="%s">%s</button>' % ("false" if i else "true", p[n][0], p[n][0]) for i, p in enumerate(PROJETS)))
     sortie = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/page.html"))
@@ -58,8 +58,8 @@ for lang, T in TEXTES.items():
 # en-tête et menu des autres pages, posés hors de #main (la partie gérée par Framer)
 def entete(lang, p404):
     T = TEXTES[lang]
-    v = dict(T, accueil="Accueil" if lang == "fr" else "Home", css=lire("tools/accueil/entete.css"),
-             js=lire("tools/accueil/entete.js").replace("__TEXTES__", '[["Accueil","Retour"],["Home","Back"]]').replace("__404__", "true" if p404 else "false"))
+    v = dict(T, css=lire("tools/accueil/entete.css"),
+             js=lire("tools/accueil/entete.js").replace("__TEXTES__", '["Retour","Back"]').replace("__404__", "true" if p404 else "false"))
     return "<!--pv-tete-->" + re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/entete.html")).strip() + "<!--/pv-tete-->"
 
 NAV = '<script id="pv-nav">%s</script>' % lire("tools/accueil/retour.js")
