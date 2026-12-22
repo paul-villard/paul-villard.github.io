@@ -59,7 +59,8 @@ for lang, T in TEXTES.items():
 def entete(lang, p404):
     T = TEXTES[lang]
     v = dict(T, css=lire("tools/accueil/entete.css"),
-             js=lire("tools/accueil/entete.js").replace("__TEXTES__", '["Retour","Back"]').replace("__404__", "true" if p404 else "false"))
+             js=lire("tools/accueil/entete.js").replace("__TEXTES__", '["Retour","Back"]').replace("__404__", "true" if p404 else "false")
+                + lire("tools/accueil/essai.js").replace("__PROJETS__", json.dumps({s: [p[4], p[5], p[3]] for p in PROJETS for s in p[:2]})))
     return "<!--pv-tete-->" + re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], lire("tools/accueil/entete.html")).strip() + "<!--/pv-tete-->"
 
 NAV = '<script id="pv-nav">%s</script>' % lire("tools/accueil/retour.js")

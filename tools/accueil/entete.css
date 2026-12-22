@@ -33,3 +33,16 @@
 
 @media(prefers-reduced-motion:reduce){#pv-tete *,#pv-tete :before{transition:none!important}}
 @media print{#pv-tete{display:none}}
+
+/* prototypes : voile et bouton « Tester » au repos, « Quitter » une fois actif (essai.js) */
+.pvt{position:relative}.pvt button{font:600 16px/1.2 "PV Sauce",system-ui,sans-serif;letter-spacing:-.02em;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pvt-b{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;width:100%;padding:0 0 64px;border-radius:inherit;background:rgba(0,0,0,.22);transition:opacity .35s,visibility 0s .35s;opacity:0;visibility:hidden}
+.pvt:not(.pvt-on)>.pvt-b{opacity:1;visibility:visible;transition:opacity .35s}
+.pvt-tel>.pvt-b{align-items:flex-end;padding-bottom:38px;background:none}
+.pvt-b span{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--pt);color:var(--pc);white-space:nowrap;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pvt-b svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pvt .pvt-q{position:absolute;right:240px;top:14px;z-index:61;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#111;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pvt-on>.pvt-q{display:flex}.pvt-tel>.pvt-q{right:auto;left:calc(50% + 42px);top:calc(100% + 21px)}
+.pvt-b:focus-visible,.pvt-q:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
+@media(hover:hover){.pvt-b:hover span,.pvt-q:hover{transform:scale(1.05)}.pvt-b:hover svg{transform:translate(3px,-3px)}}
+@media(prefers-reduced-motion:reduce){.pvt-b,.pvt-b *,.pvt-q{transition:none!important}}

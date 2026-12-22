@@ -126,6 +126,19 @@ var o=history.pushState;history.pushState=function(s,t,u){var c=u!=null&&accueil
 
 @media(prefers-reduced-motion:reduce){#pv-tete *,#pv-tete :before{transition:none!important}}
 @media print{#pv-tete{display:none}}
+
+/* prototypes : voile et bouton « Tester » au repos, « Quitter » une fois actif (essai.js) */
+.pvt{position:relative}.pvt button{font:600 16px/1.2 "PV Sauce",system-ui,sans-serif;letter-spacing:-.02em;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pvt-b{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;width:100%;padding:0 0 64px;border-radius:inherit;background:rgba(0,0,0,.22);transition:opacity .35s,visibility 0s .35s;opacity:0;visibility:hidden}
+.pvt:not(.pvt-on)>.pvt-b{opacity:1;visibility:visible;transition:opacity .35s}
+.pvt-tel>.pvt-b{align-items:flex-end;padding-bottom:38px;background:none}
+.pvt-b span{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--pt);color:var(--pc);white-space:nowrap;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.pvt-b svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pvt .pvt-q{position:absolute;right:240px;top:14px;z-index:61;display:none;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#111;box-shadow:0 3px 18px rgba(0,0,0,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pvt-on>.pvt-q{display:flex}.pvt-tel>.pvt-q{right:auto;left:calc(50% + 42px);top:calc(100% + 21px)}
+.pvt-b:focus-visible,.pvt-q:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
+@media(hover:hover){.pvt-b:hover span,.pvt-q:hover{transform:scale(1.05)}.pvt-b:hover svg{transform:translate(3px,-3px)}}
+@media(prefers-reduced-motion:reduce){.pvt-b,.pvt-b *,.pvt-q{transition:none!important}}
 </style>
 <header class="pv-h"><a class="pv-accueil" href="/"><svg class="pv-m" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 7.6 8 2.2l6.5 5.4M3.5 6v7.5h9V6"/></svg><svg class="pv-f" viewBox="0 0 16 12" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 1 1 6l5 5M1 6h14.5"/></svg><b>Paul Villard</b></a><div class="pv-d"><a class="pv-langue" href="/en/" hreflang="en" lang="en" aria-label="View the site in English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>EN</a><button class="pv-theme" type="button" aria-label="Changer le thème clair ou sombre"></button><button class="pv-burger" type="button" aria-expanded="false" aria-controls="pv-menu" aria-label="Ouvrir le menu" data-ouvrir="Ouvrir le menu" data-fermer="Fermer le menu"><i></i><i></i></button></div></header>
 <nav class="pv-menu" id="pv-menu" aria-label="Menu"><div><a href="/">Accueil</a><a href="/portfolio/">Mes projets</a><a href="/a-propos/">À propos</a><a href="/logiciels/">Logiciels</a><a href="/cv/">CV</a><a href="/contact/">Me contacter</a></div></nav>
@@ -155,6 +168,29 @@ T.addEventListener("click",function(e){if(e.target.closest("a")&&!e.ctrlKey&&!e.
 ["wheel","touchmove"].forEach(function(n){addEventListener(n,function(e){if(ouvert&&!e.ctrlKey){e.preventDefault();e.stopImmediatePropagation()}},{passive:false,capture:true})});
 addEventListener("keydown",function(e){if(!ouvert)return;if(e.key==="Escape"){menu(false);bu.focus()}else if(/^(Page|Arrow|Home$|End$)/.test(e.key)||e.key===" "&&!e.target.closest("a,button"))e.preventDefault()});
 addEventListener("pageshow",function(e){window.pvPlein=false;theme();if(e.persisted)menu(false)});page()})();
+// prototypes des pages projet : au repos on défile dessus normalement ; un clic les active ; arrivé au bout, la page reprend
+(function(){var C={"fishdex": ["#1f0f9e", "#fff", "tel"], "appel-game": ["#f08a12", "#1a0d00", "tel"], "colorz": ["#6d3df2", "#fff", "mac"], "kori": ["#bcd6fb", "#0c1a30", "tel"], "refonte-de-couvertures": ["#23394f", "#fff", "livre"], "cover-redesign": ["#23394f", "#fff", "livre"]},actif=null,dernier=0,en=function(){return /^\/en(\/|$)/.test(location.pathname)};
+// rend le défilement à la page : même événement, mais hors du prototype (sinon Lenis l'ignore)
+function page(e){e.preventDefault();e.stopImmediatePropagation();var n=new WheelEvent("wheel",{deltaX:e.deltaX,deltaY:e.deltaY,deltaMode:e.deltaMode,bubbles:true,cancelable:true});document.documentElement.dispatchEvent(n);if(!n.defaultPrevented)scrollBy(0,e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1))}
+function defile(x,P,dy){for(;x&&P.contains(x);x=x.parentElement){if(/auto|scroll/.test(getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight+1&&(dy>0?x.scrollTop<x.scrollHeight-x.clientHeight-1:x.scrollTop>0))return true}return false}
+addEventListener("wheel",function(e){if(e.ctrlKey||!e.target.closest)return;var h=e.target.closest(".pvt");if(!h)return;if(h!==actif)return page(e);if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+var P=h.pvP;if(defile(P.contains(e.target)?e.target:P,P,e.deltaY)){dernier=e.timeStamp;return}
+// l'élan du geste qui vient de finir le prototype ne fait pas sauter la page : il faut un nouveau geste
+if(e.timeStamp-dernier<220){dernier=e.timeStamp;e.preventDefault();e.stopImmediatePropagation();return}page(e)},{passive:false,capture:true});
+function ouvre(h){if(actif)ferme();actif=h;h.classList.add("pvt-on");h.pvP.inert=false;h.pvB.tabIndex=-1;h.pvQ.focus({preventScroll:true})}
+function ferme(f){var h=actif;if(!h)return;actif=null;h.classList.remove("pvt-on");h.pvP.inert=true;h.pvB.tabIndex=0;if(f&&h.isConnected)h.pvB.focus({preventScroll:true})}
+addEventListener("keydown",function(e){if(actif&&e.key==="Escape"){e.stopPropagation();ferme(true)}},true);
+addEventListener("pointerdown",function(e){if(actif&&!actif.parentElement.contains(e.target))ferme()},true);
+var vue=new IntersectionObserver(function(l){l.forEach(function(x){if(!x.isIntersecting&&x.target===actif)ferme()})});
+function bouton(c,t,f){var b=document.createElement("button");b.type="button";b.className=c;b.innerHTML=t;["pointerdown","mousedown","touchstart"].forEach(function(n){b.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});b.addEventListener("click",function(e){e.stopPropagation();f()});return b}
+function pose(){if(actif&&!actif.isConnected)actif=null;var s=location.pathname.split("/"),c=C[s[s.indexOf("portfolio")+1]];if(!c)return;
+document.querySelectorAll("#main [data-lenis-prevent]").forEach(function(P){var h=P.parentElement;if(h.pvP===P&&h.pvB.isConnected&&h.pvQ.isConnected)return;
+if(!Object.keys(P).some(function(k){return/^__reactFiber/.test(k)}))return; // Framer n'a pas fini de prendre la main
+var tel=getComputedStyle(P).position!=="absolute",E=en();h.pvP=P;P.inert=true;h.classList.add("pvt");h.classList.toggle("pvt-tel",tel);h.style.setProperty("--pc",c[0]);h.style.setProperty("--pt",c[1]);
+h.pvB=bouton("pvt-b","<span>"+(c[2]==="mac"?(E?"Try the site":"Tester le site"):(E?"Try the app":"Tester l’application"))+'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span>',function(){ouvre(h)});
+h.pvQ=bouton("pvt-q",'<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg>'+(E?"Exit":"Quitter"),function(){ferme(true)});
+h.append(h.pvB,h.pvQ);vue.observe(h)})}
+setInterval(pose,400);pose()})();
 </script></div><!--/pv-tete-->
 	
 	<!-- Start of bodyStart -->
