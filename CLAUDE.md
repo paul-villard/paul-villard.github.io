@@ -36,6 +36,12 @@ git add -A && git commit -m "Mise à jour depuis Framer" && git push
 
 Le premier argument de `build.py` est l'URL publique finale, **sans slash final**. Si Paul prend un nom de domaine (ex. `https://paulvillard.fr`), il faut relancer `build.py` avec cette URL, ajouter un fichier `CNAME` et configurer le domaine dans Settings → Pages.
 
+## Étude de cas « étape par étape » (Colorz)
+
+- Contenu : `tools/etudes/colorz.<fr|en>.html` (bloc `.cz`), style et animation dans `tools/etudes.css` et `tools/etudes.js` (fonction `film`), images dans `_pv/colorz/` (`tools/images_colorz.py`).
+- La classe `pv-colorz` posée sur `<html>` masque les textes et images Framer remplacés. Après une modif : `etudes.py`, puis `accueil.py`.
+- Pour tester en local, ouvrir `127.0.0.1`, pas `localhost` : sinon les modules Framer sont bloqués.
+
 ## Correctifs appliqués par `build.py` (à conserver)
 
 1. **Badge Framer** masqué en CSS : `#__framer-badge-container{display:none!important}`.
