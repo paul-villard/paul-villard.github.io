@@ -6,6 +6,8 @@ P.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")survol=
 // même cookie que le bouton de thème des autres pages
 function theme(){var m=document.cookie.match(/(?:^|; )framestack-theme=(light|dark|deviceTheme)/),t=m?m[1]:"dark";if(t==="deviceTheme")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";H.setAttribute("framestack-theme",t)}
 document.getElementById("theme").onclick=function(){var t=H.getAttribute("framestack-theme")==="light"?"dark":"light";document.cookie="framestack-theme="+t+"; path=/; max-age=31536000";theme()};
+// voile sous la barre fixe dès que la page défile
+function voile(){H.classList.toggle("defile",scrollY>4)}addEventListener("scroll",voile,{passive:true});voile();
 // menu : deux barres <-> croix
 var bu=document.getElementById("burger"),reste=[document.querySelector("main"),document.querySelector("footer")];
 function menu(o){ouvert=o;if(!o)relance();H.classList.toggle("ouvert",o);bu.setAttribute("aria-expanded",o);bu.setAttribute("aria-label",o?bu.dataset.fermer:bu.dataset.ouvrir);reste.forEach(function(e){e.inert=o})}
