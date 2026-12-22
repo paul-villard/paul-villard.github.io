@@ -16,4 +16,7 @@ sauve("maquette", S + "/k_v0.png", haut=E, marge=8)
 sauve("wireframe", S + "/w_home.png", haut=E)
 sauve("final", C + "home.png", haut=E)
 for n, f in (("essai-1", "hB"), ("essai-2", "hC"), ("essai-3", "hA")): sauve(n, f"{S}/k_{f}.png", 700, marge=12)
-for n, f in (("motifs", "motifsA"), ("reservation", "resa"), ("dashboard", "dash"), ("planning", "planning"), ("mes-motifs", "mesmotifs"), ("crane", "crane")): sauve(n, C + f + ".png", 1000)
+for n, f in (("mes-motifs", "mesmotifs"), ("crane", "crane")): sauve(n, C + f + ".png", 1000)
+# Grands écrans du résultat, client et coiffeur côte à côte
+for n, f in (("r-motifs", "motifsA"), ("r-mes-motifs", "mesmotifs"), ("r-reservation", "resa"), ("r-planning", "planning")): sauve(n, C + f + ".png", 1700, haut=E)
+# hector, john, julien : photos Unsplash (licence Unsplash), recadrées de la même façon

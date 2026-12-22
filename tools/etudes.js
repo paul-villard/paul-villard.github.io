@@ -8,14 +8,18 @@ function style(){if(!document.getElementById('pv-css')){var s=document.createEle
 // Étapes d'un projet : la scène reste fixe, texte et image changent ensemble ; seul le passage du gris à la couleur suit le défilement
 function film(R){
   var q=function(s){return [].slice.call(R.querySelectorAll(s))},cl=function(v){return Math.max(0,Math.min(1,v))},calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var F=q('.cz-film')[0],tx=q('.cz-tx'),co=q('.cz-c'),pa=q('.cz-pas button'),K=co.indexOf(q('.cz-k')[0]),deb=[],tot=0,act=-1,n0=0;
+  var F=q('.cz-film')[0],tx=q('.cz-tx'),co=q('.cz-c'),pa=q('.cz-pas button'),K=co.indexOf(q('.cz-k')[0]),deb=[],tot=0,act=-1,n0=0,V=q('.cz-res')[0],P=q('.cz-piste')[0],dx=0;
   co.forEach(function(c,i){deb.push(tot);tot+=i===K?1.9:.8});F.style.height=(tot+1)*100+'vh';
+  // Longueur du passage des grands écrans : proportionnelle à ce qui dépasse, donc courte
+  function mesurer(){dx=calme?0:Math.max(0,P.offsetWidth-V.clientWidth);V.style.height='calc(100svh + '+Math.round(dx*.75)+'px)'}
   function maj(){n0=0;
+    if(dx)P.style.transform='translate3d('+-dx*cl((-V.getBoundingClientRect().top/(dx*.75)-.05)/.87)+'px,0,0)';else P.style.transform='';
     var y=cl(-F.getBoundingClientRect().top/(F.offsetHeight-innerHeight))*tot,n=0,w=cl((y-deb[K]-.35)/1.1),s=co[K].style;deb.forEach(function(d,i){if(y>=d)n=i});
     if(n!==act){act=n;[tx,co,pa].forEach(function(l){l.forEach(function(e,i){e.classList.toggle('on',i===n)})});pa.forEach(function(e,i){e.classList.toggle('vu',i<=n);if(i===n)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')})}
     if(calme)w=w>.4?1:0;s.setProperty('--w',w);s.setProperty('--o1',w>.2?1:0);s.setProperty('--o2',w<.8?1:0)}
-  function suivre(){if(!R.isConnected){removeEventListener('scroll',suivre);removeEventListener('resize',suivre);return}if(!n0)n0=requestAnimationFrame(maj)}
-  addEventListener('scroll',suivre,{passive:true});addEventListener('resize',suivre);maj();
+  function suivre(){if(!R.isConnected){removeEventListener('scroll',suivre);removeEventListener('resize',taille);return}if(!n0)n0=requestAnimationFrame(maj)}
+  function taille(){mesurer();suivre()}
+  addEventListener('scroll',suivre,{passive:true});addEventListener('resize',taille);taille();
   pa.forEach(function(b,i){b.onclick=function(){scrollTo({top:F.getBoundingClientRect().top+scrollY+(deb[i]+.08)/tot*(F.offsetHeight-innerHeight),behavior:'instant'})}});
   // Le lien mène au prototype déjà ouvert : on clique à la place du visiteur sur son bouton « Tester » (tools/accueil/essai.js)
   q('.cz-b')[0].onclick=function(){var n=0;(function va(){
