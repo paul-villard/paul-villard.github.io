@@ -25,6 +25,7 @@ python3 tools/fetch_raw.py      # télécharge le HTML de toutes les pages (site
 python3 tools/crawl.py          # télécharge récursivement toutes les ressources framerusercontent dans .cache/assets
 python3 tools/build.py https://paul-villard.github.io .   # génère le site dans le dépôt
 python3 tools/fetch_missing.py   # rapatrie les images appelées seulement par nom dans les composants de code (prototypes)
+python3 tools/professeur.py    # AppelGame : « Benoît Durand » et silhouette (prototype et image)
 python3 tools/seo.py            # titres et descriptions Google par page (tools/seo.json)
 python3 tools/etudes.py          # blocs ajoutés hors Framer (retour de l'enseignant sur Colorz)
 python3 tools/stage.py           # dates du stage recherché (6 mois, dès sept. ou oct. 2027)
