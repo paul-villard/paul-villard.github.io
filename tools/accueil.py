@@ -45,6 +45,14 @@ def partage(t, lang): return re.sub(ANCIENNES, "https://paul-villard.github.io/_
 # bande de logos : deux moitiés identiques pour que la boucle ne saute pas
 LOGOS = "".join('<i><img src="/_pv/accueil/%s" alt=""></i>' % n for n in ["figma.webp", "framer.webp", "ableton.svg", "claude.webp"] * 6)
 
+# qui est Paul, pour Google : le même « @id » sur l'accueil et la page À propos
+def personne(role):
+    return {"@type": "Person", "@id": "https://paul-villard.github.io/#paul-villard", "name": "Paul Villard", "givenName": "Paul", "familyName": "Villard",
+            "description": role, "url": "https://paul-villard.github.io/", "image": "https://paul-villard.github.io/_pv/accueil/partage-fr.jpg",
+            "affiliation": {"@type": "CollegeOrUniversity", "name": "L’École de design Nantes Atlantique", "url": "https://www.lecolededesign.com/"},
+            "knowsAbout": ["Design UX/UI", "Applications mobiles", "Sites web", "Design sonore"],
+            "sameAs": ["https://www.linkedin.com/in/paul-villard-618584443", "https://www.instagram.com/paul.v.design/", "https://github.com/paul-villard"]}
+
 for lang, T in TEXTES.items():
     cible = "index.html" if lang == "fr" else "en/index.html"
     tete = lire(cible).split("</head>")[0]
@@ -56,8 +64,7 @@ for lang, T in TEXTES.items():
     metas.append('<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": "Paul Villard", "alternateName": "Portfolio de Paul Villard", "url": "https://paul-villard.github.io/"},
         {"@type": "ProfilePage", "url": "https://paul-villard.github.io" + T["base"], "inLanguage": lang,
-         "mainEntity": {"@type": "Person", "name": "Paul Villard", "description": T["role"], "url": "https://paul-villard.github.io/",
-                        "sameAs": ["https://www.linkedin.com/in/paul-villard-618584443", "https://www.instagram.com/paul.v.design/"]}}]}, ensure_ascii=False))
+         "mainEntity": personne(T["role"])}]}, ensure_ascii=False))
     v = dict(T, lang=lang, metas="\n".join(metas), fleche=FLECHE, logos=LOGOS, css=lire("tools/accueil/style.css"), css_intro=lire("tools/accueil/intro.css"), js_intro=lire("tools/accueil/intro.js"),
              moi_lettres="".join('<i style="--i:%d">%s</i>' % (i, "&nbsp;" if c == " " else c) for i, c in enumerate(T["moi"])),
              js=lire("tools/accueil/script.js").replace("__COULEURS__", json.dumps([[p[4], p[5]] for p in PROJETS])),
@@ -83,5 +90,11 @@ for f in glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True) + [os
     t = partage(t, "en" if rel.startswith("en/") else "fr")
     t = re.sub(r"<!--pv-tete-->.*?<!--/pv-tete-->", "", t, flags=re.S)
     assert t.count("<body>") == 1 and "framer-e3v91k-container" in t, "structure Framer changée : " + rel
+    t = re.sub(r'<script id="pv-personne".*?</script>', "", t, flags=re.S)
+    if rel in ("a-propos/index.html", "en/a-propos/index.html"):
+        lang = "en" if rel.startswith("en/") else "fr"
+        t = t.replace("</head>", '<script id="pv-personne" type="application/ld+json">%s</script></head>' % json.dumps(
+            {"@context": "https://schema.org", "@type": "AboutPage", "url": "https://paul-villard.github.io/" + rel[:-10], "inLanguage": lang,
+             "mainEntity": personne(TEXTES[lang]["role"])}, ensure_ascii=False), 1)
     t = t.replace("<body>", "<body>" + entete("en" if rel.startswith("en/") else "fr", rel == "404.html"))
     ecrire(rel, t.replace("</head>", NAV + "</head>", 1))
